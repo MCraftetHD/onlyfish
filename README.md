@@ -35,7 +35,7 @@ Der Bot antwortet mit dem Link zu dieser Seite.
 - 💬 Fake-DM mit Auto-Antworten („Blub.")
 - 📋 `!onlyfish` kopieren, Countdown zum nächsten Stream (22:30 Uhr)
 - 🔴 **Echter Live-Status** über decapi.me (live/offline, Spiel, Titel, Uptime) + optionaler Stream-Embed
-- 🐟 **Karpfen-Sammlung:** 14 Magikarp-Animationen in der Sidebar, 12 davon freischaltbar
+- 🐟 **Karpfen-Sammlung:** 56 Magikarp-Sprites in der Sidebar, filterbar und seitenweise, 54 davon freischaltbar
 - 🌙 **Dark Mode:** Umschalter in der Kopfzeile beider Seiten, merkt sich die Wahl und folgt sonst der Systemeinstellung
 - ▶️ **YouTube-Kanal:** in Navigation, Hero, Profil, Footer und Modals verlinkt
 - 🎮 **Magikarp Tycoon:** vollwertiger Cookie-Clicker-Klon mit 10 Gebäuden, 46 Upgrades, 27 Erfolgen, Jahreszeiten, Blubber-Bällen und einem Prestige-Baum, der in **Mega Gyarados** gipfelt
@@ -159,27 +159,27 @@ Mega Gyarados ist nach etwa **4–5 Aufstiegen** erreichbar (bei 1 Mrd. gesammel
 
 ### Karpfen-Sammlung
 
-In der Sidebar sitzt eine Galerie mit **14 Animationen** (2×2 Raster, mobil etwas enger):
+In der Sidebar sitzt eine Galerie mit **56 Sprites** in vier Gruppen, umschaltbar über Filter-Tabs:
 
-| Name | Datei | Frames |
+| Filter | Anzahl | Beispiele |
 |---|---|---|
-| Magikarp / Shiny | `standard-rot` / `standard-gold` | 29 |
-| Zappel-Karpfen | `quick-rot` / `quick-gold` | 14 |
-| Wackel-Karpfen | `wackel-rot` / `wackel-gold` | 29 |
-| Faul-Karpfen | `liegend-rot` / `liegend-gold` | 29–33 |
-| Spring-Karpfen | `spring-rot` / `spring-gold` | 117 |
-| Glücks-Karpfen | `froh-rot` / `froh-gold` | 121 |
+| 🎬 Animiert | 20 | `standard-*`, `spring-*`, `anim-huepfen-*`, `render-3d-*` |
+| 👾 Pixel | 30 | `mini-*` (32 px), `pixel-*` (48–96 px), `sitz-*`, `umriss*` |
+| 🎨 Render | 6 | `render-gold`, `render-hell`, `render-schmunzel`, `render-gross-*` |
 
-Dazu zwei **3D-Renders** (`3d-rot`, `3d-lila`) als breite Karten.
+Zuerst sind nur **zwei frei** (`standard-rot`, `standard-gold`), die übrigen 54 sind als dunkle Silhouette zu sehen. Ein Klick auf eine gesperrte Kachel verrät, wie viele noch fehlen; „Alle freischalten" gibt alles auf einmal frei. Die Auswahl liegt in `localStorage` unter `onlyfish.karpfen` – **getrennt** vom Spielstand, damit sie beim Aufstieg oder Reset nicht verloren geht.
 
-- **Zwei sind sofort frei**, die anderen 12 sind gesperrt und als dunkle Silhouette zu sehen. Ein Klick verrät, wie viele noch fehlen; „Alle freischalten" gibt alles auf einmal frei.
-- Die Auswahl liegt in `localStorage` unter `onlyfish.karpfen` – **getrennt** vom Spielstand, damit sie beim Aufstieg oder Reset nicht verloren geht.
-- **Lazy Loading:** Die GIFs tragen `data-src` und werden erst per `IntersectionObserver` geladen, wenn die Galerie in Sicht kommt. Sonst zögen 14 Animationen gleichzeitig am Handy-Akku. Ohne `IntersectionObserver` lädt alles sofort.
-- Die kleinen Sprites laufen mit `image-rendering: pixelated` – sonst wären sie beim Hochskalieren verwaschen.
-- Klick auf eine Karte öffnet die **Großansicht** mit Namen und Beschreibung.
+- **Seitenweise:** Es werden immer **16 Kacheln** gezeigt, „Mehr anzeigen" holt die nächsten. Bei 56 Bildern wäre eine endlose Wand in der Sidebar unbrauchbar.
+- **Lazy Loading:** Die Grafiken tragen `data-src` und werden erst per `IntersectionObserver` geladen, wenn die Galerie in Sicht kommt; beim Filtern wird der sichtbare Rest nachgeladen. Ohne `IntersectionObserver` lädt alles sofort.
+- **Raster:** 4 Spalten, unter 420 px mit engerem Abstand. Quadratische Kacheln über `aspect-ratio`.
+- **`image-rendering: pixelated`** für Pixel-Sprites, `auto` für die 320 px-Renders – sonst wären die kleinen verwaschen und die großen verpixelt.
+- **Großansicht:** Klick auf eine freie Kachel öffnet das Modal mit Name und Dateinamen. Die Bildquelle wird gegen `^[a-z0-9._-]+\.(gif|png)$` geprüft, Namen laufen über `textContent` – nichts davon geht roh ins `innerHTML`.
 
-Die Duplikate aus dem Upload (`(11)`=`(12)`, `(13)`=`(14)`, sowie 60f/121f-Versionen derselben Bewegung) sind nicht doppelt eingebaut. Die 384 px-Renders wurden auf 200 px und 96 Farben verkleinert: **920 KB → 384 KB**.
+**Aufräumarbeit an den 99 neuen Dateien:** Von 87 PNGs blieben nach md5- und formnormalisierter Ähnlichkeitsprüfung **45 Gruppen** übrig (Farbvarianten und Standbilder derselben Animation zählen zusammen). Je Gruppe wurde ein Vertreter eingebaut – bevorzugt die animierte, sonst die größere Fassung. Die 7 320–512 px-Renders wurden auf **320 px** geschrumpft, die beiden 384 px-3D-Bilder zu **200 px/30 Frames** komprimiert.
 
+14 Sprites hatten einen **eingebrannten weißen Hintergrund**. Der wurde per Flood-Fill vom Rand entfernt (nicht per Farb-Schwelle, sonst wären die hellen Flossen von `render-hell` durchlöchert worden) und die Kantenreste geputzt. Die Galerie liegt jetzt bei **1,44 MB**.
+
+### Dark Mode
 ### Dark Mode
 
 Beide Seiten haben oben rechts in der Kopfzeile einen **🌙-Umschalter**. Die Wahl liegt in `localStorage` unter `onlyfish.theme`.
