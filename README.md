@@ -35,6 +35,8 @@ Der Bot antwortet mit dem Link zu dieser Seite.
 - 💬 Fake-DM mit Auto-Antworten („Blub.")
 - 📋 `!onlyfish` kopieren, Countdown zum nächsten Stream (22:30 Uhr)
 - 🔴 **Echter Live-Status** über decapi.me (live/offline, Spiel, Titel, Uptime) + optionaler Stream-Embed
+- 🌙 **Dark Mode:** Umschalter in der Kopfzeile beider Seiten, merkt sich die Wahl und folgt sonst der Systemeinstellung
+- ▶️ **YouTube-Kanal:** in Navigation, Hero, Profil, Footer und Modals verlinkt
 - 🎮 **Magikarp Tycoon:** vollwertiger Cookie-Clicker-Klon mit 10 Gebäuden, 46 Upgrades, 27 Erfolgen, Jahreszeiten, Blubber-Bällen und einem Prestige-Baum, der in **Mega Gyarados** gipfelt
 - 🏆 **Blubber-Leaderboard:** Name eintragen (max. 15 Zeichen, gefiltert), Speicherung lokal im Browser
 - Blasen-Animation, Splash-Effekte, Konfetti
@@ -153,6 +155,25 @@ Ein Aufstieg gibt `2 + Level^1,15` Kerne. Bei 10 Mio. (1 Level) sind das 3, bei 
 | 👑 **MEGA GYARADOS** | 70 | **×3 auf alles** und ein neuer Fisch |
 
 Mega Gyarados ist nach etwa **4–5 Aufstiegen** erreichbar (bei 1 Mrd. gesammeltem Blubber gibt es 24 Kerne pro Runde). Danach wechselt das Fischbild auf `assets/mega-gyarados-avatar.jpg` und der Rahmen pulsiert rot-gold.
+
+### Dark Mode
+
+Beide Seiten haben oben rechts in der Kopfzeile einen **🌙-Umschalter**. Die Wahl liegt in `localStorage` unter `onlyfish.theme`.
+
+- **Ohne eigene Wahl** folgt die Seite der Systemeinstellung (`prefers-color-scheme`) und reagiert auch live darauf.
+- **Mit eigener Wahl** gewinnt diese – auch gegen einen Systemwechsel.
+- Der Umschalter steht **mobil als Icon** neben dem YouTube-Link; unter 420 px verschwindet dafür das FSK-Abzeichen, damit die Kopfzeile nicht umbricht.
+- Die Browser-Leiste färbt sich über `theme-color` mit.
+
+Technisch werden nur CSS-Variablen überschrieben (`<html data-theme="dark">`), das Layout bleibt in beiden Modi identisch. Alle Flächen hängen an Variablen wie `--surface`, `--card`, `--panel` oder `--gold-text` – es gibt **keine hart kodierten weißen Flächen** mehr, die im Dunkeln stehen bleiben könnten.
+
+Ein winziges Inline-Skript im `<head>` setzt das Theme **vor dem ersten Render**. Ohne das blitzt die Seite beim Laden kurz weiß auf.
+
+**Kontrast (gemessen):** Text auf Hintergrund 16,0:1 · gedämpfter Text 7,3:1 · Gold-Preise 11,2:1 – alles über WCAG AA (4,5:1).
+
+### YouTube
+
+Der Kanal ist überall dort verlinkt, wo es Sinn ergibt: Navigation, Hero-Buttons, Profil-Aktionen, „Erwischt"-Modal, Spielseiten-Footer und als Social-Reihe im Footer.
 
 ### Speicherung
 

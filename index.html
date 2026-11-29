@@ -10,6 +10,14 @@
 <meta property="og:description" content="Magikarp Mike auf seinem rosa Herz-Kissen. 100% unzensierte Schuppen, 0% echte Fische. Tippe !onlyfish im Chat." />
 <meta property="og:image" content="assets/magikarp-hero.jpg" />
 <meta property="og:type" content="website" />
+<script>
+/* Theme sofort setzen, damit die Seite nicht weiss aufblitzt.
+   Die volle Logik steckt in assets/theme.js. */
+(function(){try{var t=localStorage.getItem("onlyfish.theme");
+if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}
+if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+</script>
+<meta name="theme-color" content="#00aff0" />
 <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
@@ -35,7 +43,9 @@
       <a href="#beitraege">Beiträge</a>
       <a href="spiel.html">Spiel</a>
       <a href="#befehl">Chat-Befehl</a>
+      <a class="nav-yt" href="https://www.youtube.com/@dombledore1337" target="_blank" rel="noopener" title="dombledore1337 auf YouTube">▶️ YouTube</a>
       <span class="badge-18">FSK 18 Kiemen</span>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Zu dunklem Design wechseln" title="Zu dunklem Design wechseln"><span class="i-moon" aria-hidden="true">🌙</span><span class="i-sun" aria-hidden="true">☀️</span></button>
       <button class="btn btn-primary btn-sm" onclick="openModal('abo')">Abtauchen 💦</button>
     </nav>
   </div>
@@ -51,6 +61,7 @@
       <div class="hero-ctas">
         <button class="btn btn-primary" onclick="openModal('abo')">💦 Jetzt abtauchen</button>
         <a class="btn btn-twitch" href="https://www.twitch.tv/dombledore1337" target="_blank" rel="noopener">🟣 Zum Twitch-Stream</a>
+        <a class="btn btn-youtube" href="https://www.youtube.com/@dombledore1337" target="_blank" rel="noopener">▶️ YouTube-Kanal</a>
       </div>
       <div class="hero-note">Chat-Befehl: <strong>!onlyfish</strong> · Nächster Stream: <strong>22:30 Uhr</strong> · in <strong id="countdown">–</strong></div>
     </div>
@@ -86,6 +97,7 @@
           <button class="btn btn-primary" onclick="openModal('abo')">💦 Abonnieren · 9,99 €</button>
           <button class="btn btn-ghost" onclick="scrollToDM()">💬 Nachricht</button>
           <button class="btn btn-ghost" onclick="openModal('tip')">🎣 Tipp geben</button>
+          <a class="btn btn-ghost" href="https://www.youtube.com/@dombledore1337" target="_blank" rel="noopener">▶️ YouTube-Kanal</a>
         </div>
       </div>
       <div class="tabs">
@@ -346,7 +358,11 @@
 
 <footer>
   <a class="logo" href="#"><span class="fish">🐟</span> Only<span style="color:#fff">Fish</span></a>
-  <div>© 2026 OnlyFish · Eine Parodie-Seite von <a href="https://www.twitch.tv/dombledore1337" target="_blank" rel="noopener">dombledore1337</a> · <a onclick="openModal('impressum')">Impressum</a></div>
+  <div class="social-row">
+    <a class="btn btn-twitch btn-sm" href="https://www.twitch.tv/dombledore1337" target="_blank" rel="noopener">🟣 Twitch</a>
+    <a class="btn btn-youtube btn-sm" href="https://www.youtube.com/@dombledore1337" target="_blank" rel="noopener">▶️ YouTube</a>
+  </div>
+  <div>© 2026 OnlyFish · Eine Parodie-Seite von <a href="https://www.twitch.tv/dombledore1337" target="_blank" rel="noopener">dombledore1337</a> · <a href="https://www.youtube.com/@dombledore1337" target="_blank" rel="noopener">YouTube</a> · <a onclick="openModal('impressum')">Impressum</a></div>
   <p class="disclaimer">⚠️ <strong>Parodie-Hinweis:</strong> Dies ist eine humorvolle Fan-Parodie und <strong>keine</strong> echte OnlyFans-Seite. Keine Verbindung zu OnlyFans. Keine echten Inhalte, keine echten Fische wurden verletzt. Alle Preise sind fiktiv. Magikarp ist ein Pokémon von Nintendo/Game Freak – hier nur als Fan-Gag verwendet. Wenn du hier gelandet bist, hast du <strong>!onlyfish</strong> getippt. 🐟</p>
 </footer>
 
@@ -358,6 +374,7 @@
     <p id="modalText">Du hast ernsthaft auf OnlyFish geklickt? Ab zurück in den Twitch-Chat mit dir!</p>
     <div class="modal-actions">
       <a href="https://www.twitch.tv/dombledore1337" target="_blank" rel="noopener" class="btn btn-twitch" id="twitchLink">🟣 Zurück zum Twitch-Stream</a>
+      <a href="https://www.youtube.com/@dombledore1337" target="_blank" rel="noopener" class="btn btn-youtube">▶️ Videos auf YouTube</a>
       <button class="btn-close" onclick="closeModal()">Schließen &amp; weiter blubbern</button>
     </div>
   </div>
@@ -895,5 +912,6 @@
   setInterval(()=>refreshLive(false), CHECK_INTERVAL);
 
 </script>
+<script src="assets/theme.js"></script>
 </body>
 </html>

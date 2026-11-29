@@ -11,6 +11,13 @@
 <meta property="og:image" content="assets/magikarp-hero.jpg" />
 <meta property="og:type" content="website" />
 <meta name="theme-color" content="#00aff0" />
+<script>
+/* Theme sofort setzen, damit die Seite nicht weiss aufblitzt.
+   Die volle Logik steckt in assets/theme.js. */
+(function(){try{var t=localStorage.getItem("onlyfish.theme");
+if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}
+if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+</script>
 <link rel="stylesheet" href="assets/style.css" />
 <link rel="stylesheet" href="assets/spiel.css" />
 </head>
@@ -24,6 +31,7 @@
       <a href="index.html#beitraege">Beiträge</a>
       <a href="spiel.html" class="active">Spiel</a>
       <a href="index.html#befehl">Chat-Befehl</a>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Zu dunklem Design wechseln" title="Zu dunklem Design wechseln"><span class="i-moon" aria-hidden="true">🌙</span><span class="i-sun" aria-hidden="true">☀️</span></button>
       <button class="btn btn-primary btn-sm" onclick="location.href='index.html#abo'">Abtauchen 💦</button>
     </nav>
   </div>
@@ -167,7 +175,7 @@
   </div>
 
   <p class="game-foot">
-    Fortschritt liegt lokal in deinem Browser. <a href="index.html">Zurück zu OnlyFish</a> · <a href="https://www.twitch.tv/dombledore1337" target="_blank" rel="noopener">Zum Twitch-Stream</a>
+    Fortschritt liegt lokal in deinem Browser. <a href="index.html">Zurück zu OnlyFish</a> · <a href="https://www.twitch.tv/dombledore1337" target="_blank" rel="noopener">Zum Twitch-Stream</a> · <a href="https://www.youtube.com/@dombledore1337" target="_blank" rel="noopener">Zum YouTube-Kanal</a>
   </p>
 </main>
 
@@ -182,6 +190,7 @@
     <p id="modalText"></p>
     <div class="modal-actions">
       <a href="https://www.twitch.tv/dombledore1337" target="_blank" rel="noopener" class="btn btn-twitch" id="twitchLink">🟣 Zum Twitch-Stream</a>
+      <a href="https://www.youtube.com/@dombledore1337" target="_blank" rel="noopener" class="btn btn-youtube">▶️ YouTube-Kanal</a>
       <button class="btn-close" onclick="closeModal()">Schließen</button>
     </div>
   </div>
@@ -189,5 +198,6 @@
 
 <script src="assets/spiel.js"></script>
 <script src="assets/tycoon.js"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>
