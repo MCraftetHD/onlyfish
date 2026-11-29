@@ -35,6 +35,7 @@ Der Bot antwortet mit dem Link zu dieser Seite.
 - 💬 Fake-DM mit Auto-Antworten („Blub.")
 - 📋 `!onlyfish` kopieren, Countdown zum nächsten Stream (22:30 Uhr)
 - 🔴 **Echter Live-Status** über decapi.me (live/offline, Spiel, Titel, Uptime) + optionaler Stream-Embed
+- 🐟 **Karpfen-Sammlung:** 14 Magikarp-Animationen in der Sidebar, 12 davon freischaltbar
 - 🌙 **Dark Mode:** Umschalter in der Kopfzeile beider Seiten, merkt sich die Wahl und folgt sonst der Systemeinstellung
 - ▶️ **YouTube-Kanal:** in Navigation, Hero, Profil, Footer und Modals verlinkt
 - 🎮 **Magikarp Tycoon:** vollwertiger Cookie-Clicker-Klon mit 10 Gebäuden, 46 Upgrades, 27 Erfolgen, Jahreszeiten, Blubber-Bällen und einem Prestige-Baum, der in **Mega Gyarados** gipfelt
@@ -155,6 +156,29 @@ Ein Aufstieg gibt `2 + Level^1,15` Kerne. Bei 10 Mio. (1 Level) sind das 3, bei 
 | 👑 **MEGA GYARADOS** | 70 | **×3 auf alles** und ein neuer Fisch |
 
 Mega Gyarados ist nach etwa **4–5 Aufstiegen** erreichbar (bei 1 Mrd. gesammeltem Blubber gibt es 24 Kerne pro Runde). Danach wechselt das Fischbild auf `assets/mega-gyarados-avatar.jpg` und der Rahmen pulsiert rot-gold.
+
+### Karpfen-Sammlung
+
+In der Sidebar sitzt eine Galerie mit **14 Animationen** (2×2 Raster, mobil etwas enger):
+
+| Name | Datei | Frames |
+|---|---|---|
+| Magikarp / Shiny | `standard-rot` / `standard-gold` | 29 |
+| Zappel-Karpfen | `quick-rot` / `quick-gold` | 14 |
+| Wackel-Karpfen | `wackel-rot` / `wackel-gold` | 29 |
+| Faul-Karpfen | `liegend-rot` / `liegend-gold` | 29–33 |
+| Spring-Karpfen | `spring-rot` / `spring-gold` | 117 |
+| Glücks-Karpfen | `froh-rot` / `froh-gold` | 121 |
+
+Dazu zwei **3D-Renders** (`3d-rot`, `3d-lila`) als breite Karten.
+
+- **Zwei sind sofort frei**, die anderen 12 sind gesperrt und als dunkle Silhouette zu sehen. Ein Klick verrät, wie viele noch fehlen; „Alle freischalten" gibt alles auf einmal frei.
+- Die Auswahl liegt in `localStorage` unter `onlyfish.karpfen` – **getrennt** vom Spielstand, damit sie beim Aufstieg oder Reset nicht verloren geht.
+- **Lazy Loading:** Die GIFs tragen `data-src` und werden erst per `IntersectionObserver` geladen, wenn die Galerie in Sicht kommt. Sonst zögen 14 Animationen gleichzeitig am Handy-Akku. Ohne `IntersectionObserver` lädt alles sofort.
+- Die kleinen Sprites laufen mit `image-rendering: pixelated` – sonst wären sie beim Hochskalieren verwaschen.
+- Klick auf eine Karte öffnet die **Großansicht** mit Namen und Beschreibung.
+
+Die Duplikate aus dem Upload (`(11)`=`(12)`, `(13)`=`(14)`, sowie 60f/121f-Versionen derselben Bewegung) sind nicht doppelt eingebaut. Die 384 px-Renders wurden auf 200 px und 96 Farben verkleinert: **920 KB → 384 KB**.
 
 ### Dark Mode
 

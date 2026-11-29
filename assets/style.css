@@ -663,3 +663,74 @@ html[data-theme="dark"] .btn-youtube:hover{background:#f22}
 .social-row .btn{font-size:.84rem;padding:10px 18px}
 
 html[data-theme="dark"] .post-tag{background:var(--post-tag-bg);color:var(--post-tag-fg);border:1px solid #4a4020}
+
+/* ==========================================================
+   KARPFEN-GALERIE
+   Die Grafiken laden erst, wenn die Karte sichtbar wird
+   (data-src -> src per IntersectionObserver in index.html).
+   Sonst ziehen 14 GIFs gleichzeitig am Handy-Akku.
+   ========================================================== */
+.karp-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-bottom:12px;
+}
+@media(max-width:420px){ .karp-grid{gap:6px} }
+
+.karp-tile{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  aspect-ratio:1/1;
+  padding:6px;
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  background:var(--surface-2);
+  cursor:pointer;
+  transition:.15s;
+  overflow:hidden;
+}
+.karp-tile:hover:not(.locked){border-color:var(--primary);transform:translateY(-2px)}
+.karp-tile img{
+  width:100%;height:100%;
+  object-fit:contain;
+  image-rendering:pixelated;        /* die kleinen Sprites bleiben scharf */
+  pointer-events:none;
+  transition:filter .18s;
+}
+/* Gesperrte Karten: Silhouette statt Bild */
+.karp-tile.locked img{filter:brightness(0) opacity(.22)}
+.karp-tile.locked{cursor:pointer}
+.karp-tile.locked:hover{border-color:var(--gold)}
+.karp-lock{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.1rem;opacity:.75;pointer-events:none;
+}
+.karp-tile.locked .karp-lock{display:flex}
+.karp-tile:not(.locked) .karp-lock{display:none}
+.karp-tile.big{grid-column:span 2;aspect-ratio:2/1}
+.karp-tile.big img{image-rendering:auto}
+
+/* Gross-Ansicht im Modal */
+.karp-big{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+}
+.karp-big img{
+  width:100%;max-width:300px;height:auto;
+  image-rendering:pixelated;
+  border-radius:14px;
+  background:var(--surface-2);
+  padding:6px;
+}
+.karp-big.big img{image-rendering:auto;max-width:340px}
+.karp-big .karp-name{font-weight:900;font-size:1rem}
+.karp-big .karp-sub{font-size:.8rem;color:var(--muted);margin-top:-6px}
+.karp-count{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.7rem;font-weight:900;
+  background:var(--surface-3);color:var(--text-soft);
+  border-radius:999px;padding:2px 9px;
+}
+html[data-theme="dark"] .karp-tile{background:var(--surface-3)}
+html[data-theme="dark"] .karp-big img{background:var(--surface-3)}

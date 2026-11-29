@@ -277,6 +277,69 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
       <div id="liveEmbedWrap" class="hidden"></div>
     </section>
 
+    <!-- KARPFEN-GALERIE -->
+    <section class="card side-box" id="karpfen">
+      <h3>🐟 Karpfen-Sammlung <span class="karp-count" id="karpCount">2 / 14</span></h3>
+      <p class="sub">Alle 14 Animationen. Manche sind gesperrt – klick drauf, dann verrate ich dir, wie du sie freischaltest.</p>
+      <div class="karp-grid" id="karpGrid">
+        <button class="karp-tile locked" type="button" data-karp="standard-rot.gif" data-name="Magikarp" data-sub="sitzt da und blubbert">
+          <img data-src="assets/karpfen/standard-rot.gif" alt="Magikarp" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile locked" type="button" data-karp="standard-gold.gif" data-name="Shiny Magikarp" data-sub="sitzt da und blubbert">
+          <img data-src="assets/karpfen/standard-gold.gif" alt="Shiny Magikarp" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile locked" type="button" data-karp="quick-rot.gif" data-name="Zappel-Karpfen" data-sub="zappelt kurz">
+          <img data-src="assets/karpfen/quick-rot.gif" alt="Zappel-Karpfen" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="wackel-rot.gif" data-name="Wackel-Karpfen" data-sub="wackelt vor sich hin">
+          <img data-src="assets/karpfen/wackel-rot.gif" alt="Wackel-Karpfen" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="liegend-rot.gif" data-name="Faul-Karpfen" data-sub="liegt rum">
+          <img data-src="assets/karpfen/liegend-rot.gif" alt="Faul-Karpfen" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="spring-rot.gif" data-name="Spring-Karpfen" data-sub="springt auf und ab">
+          <img data-src="assets/karpfen/spring-rot.gif" alt="Spring-Karpfen" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="froh-rot.gif" data-name="Glücks-Karpfen" data-sub="hüpft vor Freude">
+          <img data-src="assets/karpfen/froh-rot.gif" alt="Glücks-Karpfen" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="quick-gold.gif" data-name="Shiny Zappler" data-sub="zappelt kurz">
+          <img data-src="assets/karpfen/quick-gold.gif" alt="Shiny Zappler" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="wackel-gold.gif" data-name="Shiny Wackler" data-sub="wackelt vor sich hin">
+          <img data-src="assets/karpfen/wackel-gold.gif" alt="Shiny Wackler" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="liegend-gold.gif" data-name="Shiny Fauli" data-sub="liegt rum">
+          <img data-src="assets/karpfen/liegend-gold.gif" alt="Shiny Fauli" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="spring-gold.gif" data-name="Shiny Springer" data-sub="springt auf und ab">
+          <img data-src="assets/karpfen/spring-gold.gif" alt="Shiny Springer" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile" type="button" data-karp="froh-gold.gif" data-name="Shiny Glück" data-sub="hüpft vor Freude">
+          <img data-src="assets/karpfen/froh-gold.gif" alt="Shiny Glück" width="72" height="72" />
+          <span class="karp-lock" aria-hidden="true">🔒</span>
+        </button>
+        <button class="karp-tile big" type="button" data-karp="3d-rot.gif" data-name="3D Magikarp" data-sub="gerendert in 3D, rot" data-big="1">
+          <img data-src="assets/karpfen/3d-rot.gif" alt="3D Magikarp" width="160" height="160" />
+        </button>
+        <button class="karp-tile big" type="button" data-karp="3d-lila.gif" data-name="3D Magikarp (lila Flossen)" data-sub="gerendert in 3D, lila Flossen" data-big="1">
+          <img data-src="assets/karpfen/3d-lila.gif" alt="3D Magikarp mit lila Flossen" width="160" height="160" />
+        </button>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="width:100%" onclick="unlockAllKarpfen()">🔓 Alle freischalten</button>
+    </section>
+
     <!-- ABO -->
     <section class="card side-box" id="abo">
       <h3>💎 Abo-Tiers</h3>
@@ -429,6 +492,105 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
   function closeModal(){ document.getElementById("modalBackdrop").classList.remove("open"); }
   function closeModalOnBg(e){ if(e.target.id==="modalBackdrop") closeModal(); }
   document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeModal(); } });
+
+
+  /* ---------- KARPFEN-GALERIE ----------
+     Die GIFs laden erst, wenn die Galerie in Sicht kommt.
+     Freigeschaltete Karpfen liegen in localStorage (onlyfish.karpfen)
+     und werden NICHT aus dem Save gelöscht - sie sind nur Gags. */
+  const KARP_KEY = "onlyfish.karpfen";
+  const KARP_FREI = ["standard-rot.gif","standard-gold.gif"];
+
+  function karpfenFrei(){
+    try{
+      const raw = localStorage.getItem(KARP_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? KARP_FREI.concat(arr.filter(x=>typeof x==="string")) : KARP_FREI.slice();
+    }catch(e){ return KARP_FREI.slice(); }
+  }
+  function karpfenFreischalten(datei){
+    const frei = karpfenFrei();
+    if(frei.indexOf(datei) !== -1) return false;
+    frei.push(datei);
+    try{ localStorage.setItem(KARP_KEY, JSON.stringify(frei.filter(x=>KARP_FREI.indexOf(x)===-1))); }catch(e){}
+    karpfenMalen();
+    return true;
+  }
+  function karpfenMalen(){
+    const frei = karpfenFrei();
+    const grid = document.getElementById("karpGrid");
+    if(!grid) return;
+    grid.querySelectorAll(".karp-tile").forEach(tile=>{
+      const datei = tile.getAttribute("data-karp");
+      tile.classList.toggle("locked", frei.indexOf(datei) === -1);
+    });
+    const zaehler = document.getElementById("karpCount");
+    if(zaehler) zaehler.textContent = Math.min(frei.length, grid.querySelectorAll(".karp-tile").length) + " / " + grid.querySelectorAll(".karp-tile").length;
+  }
+  function karpfenBildLaden(tile){
+    const img = tile.querySelector("img[data-src]");
+    if(!img) return;
+    img.src = img.getAttribute("data-src");
+    img.removeAttribute("data-src");
+  }
+  function karpfenOeffnen(tile){
+    const datei = tile.getAttribute("data-karp");
+    const frei  = karpfenFrei().indexOf(datei) !== -1;
+    if(!frei){
+      const rest = 14 - karpfenFrei().length;
+      MODALS.karpfen = {emoji:"🔒", title:"Noch gesperrt", hideTwitch:true,
+        text:"Dieser Karpfen will erst verdient werden.<br>Es fehlen noch <strong>" + rest + "</strong> Stück. Schau im Stream vorbei und tipp <strong>!onlyfish</strong> – oder klick unten auf „Alle freischalten“."};
+      openModal("karpfen");
+      return;
+    }
+    const big = tile.getAttribute("data-big") === "1";
+    document.getElementById("modalEmoji").innerHTML =
+      '<span class="karp-big' + (big ? " big" : "") + '">' +
+        '<img src="assets/karpfen/' + datei + '" alt="" />' +
+        '<span class="karp-name"></span>' +
+        '<span class="karp-sub"></span>' +
+      '</span>';
+    document.getElementById("modalEmoji").style.fontSize = "1rem";
+    document.getElementById("modalText").style.display = "none";
+    document.getElementById("modalTitle").textContent = tile.getAttribute("data-name") || "Magikarp";
+    document.getElementById("modalBackdrop").classList.add("open");
+    /* Text erst per textContent setzen - Namen sind sicher, aber so bleibt es sauber */
+    const nm = document.querySelector("#modalEmoji .karp-name");
+    const sb = document.querySelector("#modalEmoji .karp-sub");
+    if(nm) nm.textContent = tile.getAttribute("data-name") || "";
+    if(sb) sb.textContent = tile.getAttribute("data-sub") || "";
+  }
+  function unlockAllKarpfen(){
+    const alle = [...document.querySelectorAll(".karp-tile")].map(t=>t.getAttribute("data-karp"));
+    const fehlend = alle.filter(d=>karpfenFrei().indexOf(d)===-1);
+    if(!fehlend.length){ showToast("🐟 Alle Karpfen sind schon frei."); return; }
+    fehlend.forEach(karpfenFreischalten);
+    showToast("🔓 " + fehlend.length + " Karpfen freigeschaltet!");
+  }
+
+  (function initKarpfen(){
+    const grid = document.getElementById("karpGrid");
+    if(!grid) return;
+    karpfenMalen();
+
+    grid.addEventListener("click", e=>{
+      const tile = e.target.closest(".karp-tile");
+      if(!tile) return;
+      karpfenBildLaden(tile);
+      karpfenOeffnen(tile);
+    });
+
+    /* Bilder erst laden, wenn die Galerie sichtbar wird */
+    const laden = ()=>grid.querySelectorAll(".karp-tile").forEach(karpfenBildLaden);
+    if("IntersectionObserver" in window){
+      const io = new IntersectionObserver(entries=>{
+        entries.forEach(en=>{ if(en.isIntersecting){ laden(); io.disconnect(); } });
+      }, {rootMargin:"200px"});
+      io.observe(grid);
+    } else {
+      laden();
+    }
+  })();
 
   /* ---------- TOAST ---------- */
   let toastTimer;
