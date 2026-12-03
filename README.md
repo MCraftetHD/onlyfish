@@ -197,7 +197,7 @@ Ein winziges Inline-Skript im `<head>` setzt das Theme **vor dem ersten Render**
 
 ### YouTube
 
-Der Kanal ist überall dort verlinkt, wo es Sinn ergibt: Navigation, Hero-Buttons, Profil-Aktionen, „Erwischt"-Modal, Spielseiten-Footer und als Social-Reihe im Footer.
+Der Kanal **[Dombledore1337](https://www.youtube.com/@Alfonsomalmonso)** ist überall dort verlinkt, wo es Sinn ergibt: Navigation, Hero-Buttons, Profil-Aktionen, „Erwischt"-Modal, Spielseiten-Footer und als Social-Reihe im Footer – insgesamt acht Stellen auf beiden Seiten.
 
 ### Speicherung
 
