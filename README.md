@@ -38,7 +38,7 @@ Der Bot antwortet mit dem Link zu dieser Seite.
 - 🐟 **Karpfen-Sammlung:** 56 Magikarp-Sprites in der Sidebar, filterbar und seitenweise, 54 davon freischaltbar
 - 🌙 **Dark Mode:** Umschalter in der Kopfzeile beider Seiten, merkt sich die Wahl und folgt sonst der Systemeinstellung
 - ▶️ **YouTube-Kanal:** in Navigation, Hero, Profil, Footer und Modals verlinkt
-- 🎮 **Magikarp Tycoon:** vollwertiger Cookie-Clicker-Klon mit 10 Gebäuden, 46 Upgrades, 27 Erfolgen, Jahreszeiten, Blubber-Bällen und einem Prestige-Baum, der in **Mega Gyarados** gipfelt
+- 🎮 **Magikarp Tycoon:** vollwertiger Cookie-Clicker-Klon mit 12 Gebäuden, 67 Upgrades, 36 Erfolgen, Synergien, Jahreszeiten, Blubber-Bällen, wählbaren Karpfen-Sprites und 14 Relikten, die in **Mega Gyarados** gipfeln
 - 🏆 **Blubber-Leaderboard:** Name eintragen (max. 15 Zeichen, gefiltert), Speicherung lokal im Browser
 - Blasen-Animation, Splash-Effekte, Konfetti
 
@@ -92,70 +92,112 @@ Die Spielseite ist auf Touch ausgelegt:
 
 ### Gebäude
 
-Kosten steigen pro Stück um **15 %** – exakt die Cookie-Clicker-Formel `Preis = Basis × 1,15^Stück`.
+Kosten steigen pro Stück um **15 %** – die Cookie-Clicker-Formel `Preis = Basis × 1,15^Stück`.
 
-| Gebäude | Produktion | Startpreis |
-|---|---|---|
-| 🖐 Flossen-Betrieb | +0,1/s und +1 Klickwert | 15 |
-| 🌿 Algen-Farm | +1/s | 100 |
-| 💧 Schaum-Teich | +8/s | 1.100 |
-| 🐠 Fisch-Rudel | +47/s | 12.000 |
-| 🫗 Glas-Aquarium | +260/s | 130.000 |
-| 🪸 Korallen-Riff | +1,4K/s | 1,4 Mio. |
-| 🌊 Tiefsee-Anlage | +7,8K/s | 14 Mio. |
-| 🐉 Gyarados-Legende | +44K/s | 140 Mio. |
-| 🌍 Welt-Ozean | +260K/s | 1,4 Mrd. |
-| 🚀 Kosmos-Teich | +1,6Mio/s | 14 Mrd. |
+| Gebäude | Sprite | Produktion | Startpreis |
+|---|---|---|---|
+| Laich-Grube | `mini-rot` | +0,1/s und +0,5 Klickwert | 15 |
+| Algen-Farm | `mini-glubsch` | +1/s und +1 Klickwert | 120 |
+| Schaum-Teich | `mini-gelb` | +8/s | 1.300 |
+| Fisch-Rudel | `pixel-gelb` | +47/s | 14.000 |
+| Glas-Aquarium | `pixel-grau` | +260/s | 150.000 |
+| Korallen-Riff | `pixel-schimmer` | +1,4K/s | 1,6 Mio. |
+| Tiefsee-Anlage | `pixel-rot-3` | +7,8K/s | 16 Mio. |
+| Gyarados-Legende | `sitz-gross` | +44K/s | 160 Mio. |
+| Welt-Ozean | `pixel-gold-2` | +260K/s | 1,6 Mrd. |
+| Kosmos-Teich | `pixel-gold` | +1,6Mio/s | 16 Mrd. |
+| Zeit-Schleife | `pixel-gold-3` | +10Mio/s | 160 Mrd. |
+| Götter-Teich | `sitz-gold` | +65Mio/s | 1,6 Bio. |
 
-Die Kostenleiter springt durchgehend um **×10 pro Stufe** und die Produktion um **×5,5–6** – dieselbe Kurve wie im Original, damit jede Stufe irgendwann sinnvoll wird.
+Jedes Gebäude hat einen **eigenen Karpfen-Sprite** aus der Sammlung statt nur ein Emoji.
 
-**Kaufmenge:** 1 → 10 → 100 → MAX. Der MAX-Kauf rechnet die geometrische Reihe aus, man zahlt also nie zu viel.
+**Kaufmenge:** 1 → 10 → 100 → MAX. Der MAX-Kauf rechnet die geometrische Reihe aus, man zahlt also nie zu viel. **Doppelklick** auf eine Zeile kauft sofort MAX.
 
-**Verkaufen:** Der 💰-Knopf an jeder Gebäudezeile verkauft 1 Stück für **50 %** des gezahlten Preises zurück (wie im Original). Kaufen und Verkaufen ist dadurch immer ein Verlust – kein Geldwäsche-Trick.
+**Verkaufen:** Der `−`-Knopf verkauft 1 Stück für **50 %** des gezahlten Preises (mit Relikt 100 %). Kaufen und Verkaufen ist dadurch nie ein Gewinn.
 
-### Meilensteine
+### Meilensteine & Synergien
 
-Ab **25, 50, 100, 150 und 200** Stück bekommt ein Gebäude dauerhaft **+1 %** auf seine eigene Produktion. Unter jedem Gebäude steht, wie viele Boni aktiv sind und wann der nächste kommt. Insgesamt sind 50 Meilensteine erreichbar (10 Gebäude × 5 Stufen).
+Ab **10, 25, 50, 100, 150, 200 und 300** Stück bekommt ein Gebäude dauerhaft **+1 %** auf seine eigene Produktion – insgesamt 84 Meilensteine (12 Gebäude × 7 Stufen).
+
+**Synergien:** Ab **25 Stück** eines Gebäudes wird das *nächste* in der Kette **×1,5** stärker. Laich-Grube → Algen-Farm → … → Götter-Teich. Das Relikt *Schwarm-Instinkt* senkt die Schwelle auf 15.
 
 ### Weitere Systeme
 
-- **Erfolge:** 27 Stück, jeder gibt dauerhaft **+1 bis +10 % Produktion** (insgesamt +77 % möglich). Jeder zeigt seinen Fortschritt live an (z. B. „1.847 / 10.000 Klicks").
-- **Blubber-Ball:** schwebt alle 90–180 s vorbei. Beim Klick: Sofort-Blubber (15 % des Kontos), *Klick-Frenzy* (15 s lang 77-fach), *Drachenrausch* (30 s lang 7-fach Produktion) oder – wie beim Original – nichts
-- **Jahreszeiten:** wechseln alle 2 Minuten Spielzeit, dazwischen 4 Minuten Ruhe. Sommer **+25 % Produktion**, Herbst −15 % dafür mehr Bälle, Winter stärkere Ball-Belohnungen
-- **Evolution:** ab **4 Mio.** gesammelten Blubber wird Magikarp zu Gyarados und gibt dauerhaft **+25 %**
-- **Aufstieg (Prestige):** ab **10 Mio.** in einer Runde. Level wachsen mit `(Runde/10 Mio)^0,6`. Gebäude und Konto werden zurückgesetzt, Erfolge und der Prestige-Baum bleiben
-- **Offline-Produktion:** bis zu 3 Stunden bei 50 % Effizienz
+- **Erfolge:** 36 Stück, jeder gibt dauerhaft **+1 bis +10 %** Produktion. Jeder zeigt seinen Fortschritt als Balken.
+- **Blubber-Ball:** schwebt alle 100–180 s vorbei (mit Glücks-Relikt doppelt so oft). Beim Klick: Sofort-Blubber, *Klick-Frenzy* (15 s ×77), *Drachenrausch* (30 s ×7) oder nichts.
+- **Jahreszeiten:** 2 Minuten aktiv, 4 Minuten Ruhe. Sommer **+25 % CPS / −10 % Klick**, Herbst **−15 % CPS / +15 % Klick** und mehr Bälle, Winter stärkere Ball-Belohnungen.
+- **Evolution:** ab **4 Mio.** gesammelten Blubber wird Magikarp zu Gyarados (**+25 %**). Ab 1 Mio. mit dem Relikt *Schnelle Evolution*.
+- **Aufstieg (Prestige):** ab **10 Mio.** in einer Runde. Level wachsen mit `(Runde/10 Mio)^0,6`.
+- **Offline-Produktion:** bis zu 3 Stunden bei 50 % (100 % mit *Mondlicht*).
 
-### Prestige-Baum und Mega Gyarados
+### Klick-Fisch und Sprite-Auswahl
 
-Der Aufstieg gibt seit Version 4 **zwei getrennte Dinge** – genau wie Cookie Clickers Heavenly Chips:
+Der Klick-Fisch ist ein echter Sprite aus `assets/karpfen/`. Unter dem Fisch sitzt eine Auswahl mit **11 Sprites** (Mini, Glubsch, Standard, Shiny, Zappel, Wackel, Springer, Glück, Pixel Shiny, 3D) plus **Automatik**.
+
+Die Automatik wechselt mit dem Fortschritt:
+
+| Gesammelt | Sprite |
+|---|---|
+| unter 1.000 | `mini-rot` (Baby) |
+| ab 1.000 | `quick-rot` (Zappel) |
+| ab 100.000 | `standard-rot` |
+| ab 10 Mio. | `standard-gold` (Shiny) |
+| ab 1 Mrd. | `render-3d-rot` |
+| Evolution | Gyarados-Foto |
+| Mega-Relikt | Mega-Gyarados-Foto |
+
+Die Wahl liegt im Spielstand (`skin`) und überlebt jeden Aufstieg.
+
+### Relikte und Mega Gyarados
+
+Ein Aufstieg gibt **zwei getrennte Dinge** – wie Cookie Clickers Heavenly Chips:
 
 | | Was | Wirkung |
 |---|---|---|
 | 🌀 **Prestige-Level** | dauerhaft, wird **nie** ausgegeben | je **+1 %** Produktion |
-| 💠 **Mega-Kerne** | ausgabbare Währung | bezahlt den Prestige-Baum |
+| 💠 **Mega-Kerne** | ausgabbare Währung | bezahlt die Relikte |
 
-**Ausgeben senkt den Level-Bonus nicht.** Wer 10 Level hat und alle Kerne im Baum verprasst, behält seine +10 %.
+Ein Aufstieg gibt `2 + Level^1,15` Kerne. **Ausgeben senkt den Level-Bonus nicht.**
 
-Ein Aufstieg gibt `2 + Level^1,15` Kerne. Bei 10 Mio. (1 Level) sind das 3, bei 100 Mio. (3 Level) 6, bei 1 Mrd. (15 Level) 24.
+**Die Relikte (14 Knoten in 4 Stufen, 411 Kerne für alles):**
 
-**Der Baum (11 Knoten, 194 Kerne für alles):**
-
-| Knoten | Kerne | Wirkung |
+| Relikt | Kerne | Wirkung |
 |---|---|---|
-| 🌱 Samenkorn | 2 | +20 % Produktion |
+| 🌱 Samenkorn | 2 | +25 % Produktion |
 | 🖐 Günstige Flossen | 3 | +50 % Blubber pro Klick |
-| 🟡 Goldene Schuppen | 4 | +25 % Produktion |
-| 🐉 Schnelle Evolution | 5 | Evolution ab 1 Mio. statt 4 Mio. |
-| 🏷 Fisch-Mengenrabatt | 8 | Gebäude kosten +12 % statt +15 % pro Stück |
-| 💸 Treue Händler | 10 | Verkauf bringt 100 % statt 50 % |
-| ⚡ Blitz-Flossen | 14 | doppelte Krit-Chance (max. 70 %) |
-| 🌙 Mondlicht | 18 | offline 100 % statt 50 % Effizienz |
-| ⭐ Meilenstein-Prämie | 25 | Meilensteine geben doppelt so viel |
-| 🐉 Gyarados-Erbe | 35 | +50 % Produktion |
-| 👑 **MEGA GYARADOS** | 70 | **×3 auf alles** und ein neuer Fisch |
+| 🟡 Goldene Schuppen | 5 | +30 % Produktion |
+| 🐉 Schnelle Evolution | 6 | Evolution ab 1 Mio. |
+| 🏷 Mengenrabatt | 9 | Gebäude kosten +12 % statt +15 % |
+| 💸 Treuer Händler | 11 | Verkauf bringt 100 % |
+| ⚡ Blitz-Flossen | 14 | doppelte Krit-Chance |
+| 🌙 Mondlicht | 18 | offline 100 % |
+| ⭐ Meilenstein-Prämie | 24 | Meilensteine doppelt |
+| 🔗 Schwarm-Instinkt | 28 | Synergien ab 15 statt 25 |
+| 🐉 Gyarados-Erbe | 40 | +60 % Produktion |
+| 🌟 Goldrausch-Ader | 55 | Bälle doppelt so oft |
+| 🤖 Auto-Klicker | 70 | 3 Klicks/s gratis |
+| 👑 **MEGA GYARADOS** | 120 | **×3 auf alles** + Mega-Fisch |
 
-Mega Gyarados ist nach etwa **4–5 Aufstiegen** erreichbar (bei 1 Mrd. gesammeltem Blubber gibt es 24 Kerne pro Runde). Danach wechselt das Fischbild auf `assets/mega-gyarados-avatar.jpg` und der Rahmen pulsiert rot-gold.
+### Balance
+
+Gemessen mit 5 Klicks/s und „immer das billigste bezahlbare Gebäude kaufen":
+
+| Zeit | Gebäude | CPS |
+|---|---|---|
+| 1 Minute | 47 | 29/s |
+| 5 Minuten | 100 | 300/s |
+| 10 Minuten | 124 | 715/s |
+
+Der Start ist damit deutlich zügiger als vorher: Nach einer Minute steht schon ein kleiner Betrieb, nach zehn Minuten läuft es von selbst. Ab da übernehmen Upgrades, Meilensteine und Synergien das Tempo.
+
+### Speicherung
+
+`localStorage` unter `onlyfish.tycoon.v4` (**Save-Version 5**). Ältere Stände werden automatisch übernommen:
+
+- `onlyfish.tycoon.v3` (v4) → Relikte werden von `p_*` auf `r_*` umgeschrieben, Gebäude und Kerne übernommen
+- `onlyfish.save.v2` → Level werden in Gebäude umgerechnet
+
+Alle geladenen Werte werden auf endliche, nicht-negative Zahlen geprüft; unbekannte IDs aus fremden Ständen werden verworfen. Ein manipuliertes Save kann das Spiel nicht kaputt machen.
 
 ### Karpfen-Sammlung
 
