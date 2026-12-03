@@ -547,11 +547,11 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
       </div>
       <div class="teaser-body">
         <h3>🎮 Magikarp Tycoon</h3>
-        <p class="sub">Cookie-Clicker-Klon mit 10 Gebäuden, Meilensteinen, Erfolgen und Prestige. Gyarados gibt's erst nach <strong>4 Mio.</strong> Blubber.</p>
+        <p class="sub">Cookie-Clicker-Klon mit 12 Gebäuden, Synergien, 36 Erfolgen und 14 Relikten. Gyarados gibt's erst nach <strong>4 Mio.</strong> Blubber.</p>
         <div class="teaser-stats">
           <div><span>Dein Blubber</span><b id="teaserBank">0</b></div>
           <div><span>pro Sekunde</span><b id="teaserCps">0/s</b></div>
-          <div><span>Erfolge</span><b id="teaserAch">0/23</b></div>
+          <div><span>Erfolge</span><b id="teaserAch">0/36</b></div>
         </div>
         <a class="btn btn-primary" href="spiel.html">🎮 Jetzt spielen</a>
       </div>
@@ -1155,16 +1155,20 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
      Zeigt auf der Startseite den aktuellen Spielstand an, ohne das ganze
      Spiel zu laden. Der eigentliche Clicker liegt auf spiel.html. */
   (function(){
-    var KEY = "onlyfish.tycoon.v3";
-    var CH = 10, COST = 1.15;
-    var CPS = [0.1,1,8,47,260,1400,7800,44000,260000,1.6e6];
-    var IDS = ["flosse","algen","teich","rudel","aquarium","koralle","tiefsee","legende","ozean","kosmos"];
+    /* Muss mit assets/tycoon.js uebereinstimmen. Wird hier nachgerechnet,
+       damit die Startseite dieselben Zahlen zeigt wie das Spiel, ohne
+       die komplette Engine zu laden. */
+    var KEYS = ["onlyfish.tycoon.v4", "onlyfish.tycoon.v3", "onlyfish.save.v2"];
+    var CPS = [0.1, 1, 8, 47, 260, 1400, 7800, 44000, 260000, 1.6e6, 1e7, 6.5e7];
+    var IDS = ["laich","algen","teich","rudel","glas","riff","tief","legende","ozean","orbit","zeit","goett"];
+    /* v4 hissen die Gebaeude flosse/algen/... - hier auf die neuen IDs mappen */
+    var ALT_IDS = { flosse: "laich", aquarium: "glas", koralle: "riff", tiefsee: "tief",
+                    kosmos: "orbit" };
 
-    /* Gleiche Regeln wie im Spiel: unter 10 eine Nachkommastelle,
-       sonst ganzzahlig. Sonst zeigt der Teaser 10/s statt 10,7/s. */
+    var ACH_GOAL = 36;
+
     function fmt(n){
       if(!isFinite(n) || n < 0) return "0";
-      /* unter 100 mit hoechstens einer Nachkommastelle, aber nur wenn noetig */
       if(n < 100){
         var r = Math.round(n * 10) / 10;
         return (r % 1 === 0 ? String(r) : r.toString().replace(".", ","));
@@ -1173,107 +1177,177 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
       if(n < 1e6) return Math.floor(n).toLocaleString("de-DE");
       if(n < 1e9) return (n/1e6).toFixed(2).replace(".",",") + " Mio";
       if(n < 1e12) return (n/1e9).toFixed(2).replace(".",",") + " Mrd";
-      return (n/1e12).toFixed(2).replace(".",",") + " Bio";
+      if(n < 1e15) return (n/1e12).toFixed(2).replace(".",",") + " Bio";
+      return (n/1e15).toFixed(2).replace(".",",") + " Brd";
     }
 
     function paint(){
-      var d = null;
-      try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e){}
+      var d = null, used = null;
+      for(var i = 0; i < KEYS.length && !d; i++){
+        try {
+          var raw = localStorage.getItem(KEYS[i]);
+          if(raw){ var t = JSON.parse(raw); if(t && typeof t === "object"){ d = t; used = KEYS[i]; } }
+        } catch(e){}
+      }
       var bankEl = document.getElementById("teaserBank");
       var cpsEl  = document.getElementById("teaserCps");
       var achEl  = document.getElementById("teaserAch");
       if(!bankEl) return;
-
-      if(!d || typeof d !== "object"){ return; }   /* Platzhalter bleiben stehen */
+      if(!d) return;
 
       bankEl.textContent = fmt(Number(d.bank) || 0);
 
+      /* Gebaeude-Bestand auf die neuen IDs abbilden. */
       var b = d.buildings && typeof d.buildings === "object" ? d.buildings : {};
-      var cps = 0;
-      IDS.forEach(function(id, i){
-        var owned = Math.min(1e6, Math.max(0, Math.floor(Number(b[id]) || 0)));
-        if(!owned) return;
-        var mult = 1;
-        var ms = 0;
-        [25,50,100,150,200].forEach(function(m){ if(owned >= m) ms++; });
-        mult *= (1 + ms * 0.01);
-        [0,1,2,3].forEach(function(idx){
-          if(d.upgrades && d.upgrades[id + "_u" + idx]) mult *= 2;
-        });
-        cps += CPS[i] * owned * mult;
+      var owned = {};
+      IDS.forEach(function(id){ owned[id] = 0; });
+      Object.keys(b).forEach(function(k){
+        var ziel = IDS.indexOf(k) !== -1 ? k : ALT_IDS[k];
+        if(ziel) owned[ziel] += Math.max(0, Math.floor(Number(b[k]) || 0));
       });
 
-      /* Boni, die das echte Spiel auch anwendet.
-         Wichtig: Das Spiel prueft Erfolge bei jedem Start neu. Ein Save mit
-         10 Algen hat "a_cps1" (10/s) sofort freigeschaltet, auch wenn es dort
-         nicht gespeichert steht. Deshalb werden die Bedingungen hier
-         nachgerechnet - sonst zeigt der Teaser weniger an als das Spiel. */
-      var tAch = d.achievements && typeof d.achievements === "object" ? d.achievements : {};
-      var BONI = {a_100:0.01,a_1000:0.02,a_10k:0.05,a_total1:0.01,a_total2:0.02,a_total3:0.03,
-                  a_total4:0.07,a_b10:0.02,a_b100:0.04,a_cps1:0.01,a_cps2:0.03,a_evo:0.05,
-                  a_gold:0.02,a_gold5:0.03,a_gold25:0.05,a_season:0.02,a_ascend:0.02,
-                  a_ascend5:0.05,a_upg:0.02,a_sell:0.02,a_ms10:0.04,a_mini:0.03,
-                  a_core1:0.02,a_core25:0.03,a_gyara:0.05,a_mega:0.10};
+      var relicSrc = d.relics && typeof d.relics === "object" ? d.relics
+                   : (d.pUpgrades && typeof d.pUpgrades === "object" ? d.pUpgrades : {});
+      function relic(id){
+        if(relicSrc[id] === true) return true;
+        /* v4 hissen p_gyara usw. */
+        return relicSrc["p_" + id.slice(2)] === true;
+      }
+
+      /* Gebaeude-Produktion genau wie in tycoon.js::computeCps().
+         Reihenfolge: Basis * Meilenstein * Upgrades * Synergie, dann
+         globaler Multiplikator. */
+      var msBonus = relic("r_ms") ? 0.02 : 0.01;
+      var synNeed = relic("r_syn") ? 15 : 25;
+      var base = 0;
+      IDS.forEach(function(id, i){
+        var n = Math.min(1e7, owned[id]);
+        if(!n) return;
+        var mult = 1;
+        var ms = 0;
+        [10,25,50,100,150,200,300].forEach(function(m){ if(n >= m) ms++; });
+        mult *= (1 + ms * msBonus);
+        [0,1,2,3,4].forEach(function(idx){
+          if(d.upgrades && d.upgrades[id + "_u" + idx]) mult *= 2;
+        });
+        if(i > 0 && owned[IDS[i-1]] >= synNeed) mult *= 1.5;
+        base += CPS[i] * n * mult;
+      });
+      var cps = base;
+
+      /* Erfolge: das Spiel prueft sie beim Start neu, der Teaser auch. */
       var tStats = d.stats && typeof d.stats === "object" ? d.stats : {};
       var tTotal = Math.max(0, Number(d.total) || 0);
       var tClicks = Math.max(0, Number(d.clicks) || 0);
       var tAsc = Math.max(0, Number(d.ascensions) || 0);
-      var tPUp = d.pUpgrades && typeof d.pUpgrades === "object" ? d.pUpgrades : {};
-      var tNb = 0;
-      IDS.forEach(function(id){ tNb += Math.max(0, Math.floor(Number(b[id]) || 0)); });
-      var tAllSpecies = IDS.every(function(id){ return Math.max(0, Math.floor(Number(b[id]) || 0)) > 0; });
+      var tNb = IDS.reduce(function(a, id){ return a + owned[id]; }, 0);
+
+      var erreicht = {};
+      erreicht.a_click1 = tClicks >= 1;
+      erreicht.a_click100 = tClicks >= 100;
+      erreicht.a_click1k = tClicks >= 1000;
+      erreicht.a_click10k = tClicks >= 10000;
+      erreicht.a_click50k = tClicks >= 50000;
+      var tAll = Math.max(0, Number(d.allTime) || 0);
+      erreicht.a_t1k = tAll >= 1e3;
+      erreicht.a_t10k = tAll >= 1e4;
+      erreicht.a_t1m = tAll >= 1e6;
+      erreicht.a_t1b = tAll >= 1e9;
+      erreicht.a_t1t = tAll >= 1e12;
+      erreicht.a_b10 = tNb >= 10;
+      erreicht.a_b50 = tNb >= 50;
+      erreicht.a_b200 = tNb >= 200;
+      erreicht.a_b600 = tNb >= 600;
+      /* Das Spiel setzt evolved beim Laden neu, sobald allTime die Schwelle
+         reisst - der Teaser muss dieselbe Regel anwenden, sonst fehlen im
+         Teaser 25 %. */
+      var evoSchwelle = relic("r_evo") ? 1e6 : 4e6;
+      var evolved = !!d.evolved || Math.max(0, Number(d.allTime) || 0) >= evoSchwelle;
+      erreicht.a_evo = evolved;
+      erreicht.a_ball1 = (Number(tStats.balls) || 0) >= 1;
+      erreicht.a_ball10 = (Number(tStats.balls) || 0) >= 10;
+      erreicht.a_ball50 = (Number(tStats.balls) || 0) >= 50;
+      erreicht.a_season5 = (Number(tStats.seasons) || 0) >= 5;
+      erreicht.a_asc1 = tAsc >= 1;
+      erreicht.a_asc10 = tAsc >= 10;
+      erreicht.a_upg10 = (Number(tStats.bought) || 0) >= 10;
+      erreicht.a_upg50 = (Number(tStats.bought) || 0) >= 50;
+      erreicht.a_sell10 = (Number(tStats.sold) || 0) >= 10;
+      erreicht.a_core1 = Math.max(0, Math.floor(Number(d.cores) || 0)) >= 1 || tAsc >= 1;
+      erreicht.a_gyara = relic("r_gyara");
+      erreicht.a_mega = relic("r_mega");
+      /* Klick-Meilenstein und kritische Klicks */
+      erreicht.a_crit1 = (Number(tStats.crits) || 0) >= 1;
+      erreicht.a_crit100 = (Number(tStats.crits) || 0) >= 100;
+
+      /* Meilenstein-Erfolge: 10 bzw. 40 erreichte Schwellen ueber alle Gebaeude */
       var tMsTotal = 0;
       IDS.forEach(function(id){
-        var owned = Math.max(0, Math.floor(Number(b[id]) || 0));
-        [25,50,100,150,200].forEach(function(m){ if(owned >= m) tMsTotal++; });
+        [10,25,50,100,150,200,300].forEach(function(m){ if(owned[id] >= m) tMsTotal++; });
+      });
+      erreicht.a_ms10 = tMsTotal >= 10;
+      erreicht.a_ms40 = tMsTotal >= 40;
+      erreicht.a_all = IDS.every(function(id){ return owned[id] > 0; });
+
+      var BONI = { a_click100:0.01,a_click1k:0.02,a_click10k:0.05,a_click50k:0.08,
+                   a_t1k:0.01,a_t10k:0.02,a_t1m:0.03,a_t1b:0.07,a_t1t:0.10,
+                   a_b10:0.01,a_b50:0.02,a_b200:0.05,a_b600:0.08,a_evo:0.05,
+                   a_ball1:0.02,a_ball10:0.03,a_ball50:0.05,a_season5:0.02,
+                   a_asc1:0.02,a_asc10:0.05,a_upg10:0.02,a_upg50:0.05,a_sell10:0.02,
+                   a_core1:0.02,a_gyara:0.05,a_mega:0.10,
+                   a_crit1:0.01,a_crit100:0.03,a_ms10:0.04,a_ms40:0.08,a_all:0.03 };
+
+      var tAch = d.achievements && typeof d.achievements === "object" ? d.achievements : {};
+
+      /* --- Produktion genau wie tycoon.js::computeCps() ---
+         Die CPS-Erfolge haengen an der CPS und die CPS an den Erfolgen.
+         Deshalb zwei Durchlaeufe: erst ohne, dann mit den CPS-Erfolgen. */
+      var BONI_CPS = { a_cps10: 0.01, a_cps1k: 0.03, a_cps1m: 0.06 };
+
+      var bonusOhne = 0;
+      Object.keys(BONI).forEach(function (k) {
+        if (tAch[k] === true || erreicht[k] === true) bonusOhne += BONI[k];
       });
 
-      var tErreicht = {
-        a_100: tClicks >= 100, a_1000: tClicks >= 1000, a_10k: tClicks >= 10000,
-        a_total1: tTotal >= 1e3, a_total2: tTotal >= 1e4, a_total3: tTotal >= 1e6, a_total4: tTotal >= 1e9,
-        a_b10: tNb >= 50, a_b100: tNb >= 150,
-        a_cps1: cps >= 10, a_cps2: cps >= 1000,
-        a_evo: !!d.evolved,
-        a_gold: (Number(tStats.golden) || 0) >= 1,
-        a_gold5: (Number(tStats.golden) || 0) >= 5,
-        a_gold25: (Number(tStats.golden) || 0) >= 25,
-        a_season: (Number(tStats.seasons) || 0) >= 5,
-        a_ascend: tAsc >= 1, a_ascend5: tAsc >= 5,
-        a_upg: (Number(tStats.upgradesBought) || 0) >= 10,
-        a_sell: (Number(tStats.sold) || 0) >= 10,
-        a_ms10: tMsTotal >= 10,
-        a_mini: tAllSpecies
-      };
-      /* Neue Prestige-Erfolge: das Spiel prueft sie bei jedem Start neu,
-         der Teaser muss dieselbe Regel anwenden. */
-      var tCores = Math.max(0, Math.floor(Number(d.cores) || 0));
-      tErreicht.a_core1  = tCores >= 1 || tAsc >= 1;
-      tErreicht.a_core25 = tCores >= 25;
-      tErreicht.a_gyara  = tPUp.p_gyara === true;
-      tErreicht.a_mega   = tPUp.p_mega === true;
-      tAchBonus = 0;   /* neu aufsummieren, inkl. der neuen Erfolge */
-      Object.keys(BONI).forEach(function(k){
-        if(tAch[k] === true || tErreicht[k] === true) tAchBonus += BONI[k];
+      var prestige = (1 + Math.max(0, Number(d.ascPoints) || 0) / 100);
+      var evoFaktor = evolved ? 1.25 : 1;
+      var reliAdd = 0;
+      [["r_start", 25], ["r_gold", 30], ["r_gyara", 60]].forEach(function (pp) {
+        if (relic(pp[0])) reliAdd += pp[1];
       });
-      cps *= (1 + tAchBonus);
-      cps *= (1 + Math.max(0, Number(d.ascPoints) || 0) / 100);
-      if(d.evolved) cps *= 1.25;
+      var reliFaktor = (1 + reliAdd / 100) * (relic("r_mega") ? 3 : 1);
+      var konstant = prestige * evoFaktor * reliFaktor;
 
-      /* Prestige-Baum: muss mit den Werten in tycoon.js uebereinstimmen,
-         sonst zeigt die Startseite andere Zahlen als das Spiel. */
-      var tPBonus = 0, tPMult = 1;
-      [["p_start",20],["p_gold",25],["p_gyara",50]].forEach(function(pair){
-        if(tPUp[pair[0]] === true) tPBonus += pair[1];
-      });
-      /* p_crit und p_ms sind Sonderverhalten (Krit-Chance, Meilensteine),
-         keine globalen Multiplikatoren - nur p_mega zaehlt hier. */
-      if(tPUp.p_mega === true) tPMult *= 3;
-      cps *= (1 + tPBonus / 100) * tPMult;
+      /* Runde 1: nur die gespeicherten/erreichten Erfolge ohne CPS-Bonus */
+      var cps = base * (1 + bonusOhne) * konstant;
+
+      /* Runde 2: CPS-Erfolge dazu, CPS neu skalieren */
+      var cps10 = cps >= 10, cps1k = cps >= 1000, cps1m = cps >= 1e6;
+      var bonusMit = bonusOhne +
+        (cps10 ? BONI_CPS.a_cps10 : 0) +
+        (cps1k ? BONI_CPS.a_cps1k : 0) +
+        (cps1m ? BONI_CPS.a_cps1m : 0);
+      cps = base * (1 + bonusMit) * konstant;
+
+      /* Runde 3: durch den hoeheren Wert koennte eine Schwelle neu fallen */
+      if (!cps10 && cps >= 10) { bonusMit += BONI_CPS.a_cps10; cps = base * (1 + bonusMit) * konstant; cps10 = true; }
+      if (!cps1k && cps >= 1000) { bonusMit += BONI_CPS.a_cps1k; cps = base * (1 + bonusMit) * konstant; cps1k = true; }
+      if (!cps1m && cps >= 1e6) { bonusMit += BONI_CPS.a_cps1m; cps = base * (1 + bonusMit) * konstant; cps1m = true; }
+
+      erreicht.a_cps10 = cps10;
+      erreicht.a_cps1k = cps1k;
+      erreicht.a_cps1m = cps1m;
 
       cpsEl.textContent = fmt(cps) + "/s";
 
-      var got = Object.keys(tAch).length;
-      achEl.textContent = got + "/27";
+      var got = 0;
+      Object.keys(BONI).forEach(function (k) {
+        if (tAch[k] === true || erreicht[k] === true) got++;
+      });
+      if (tAch.a_cps10 === true || cps10) got++;
+      if (tAch.a_cps1k === true || cps1k) got++;
+      if (tAch.a_cps1m === true || cps1m) got++;
+      achEl.textContent = got + "/" + ACH_GOAL;
     }
 
     function start(){

@@ -3,162 +3,164 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Magikarp Tycoon 🐟 – OnlyFish Clicker</title>
-<meta name="description" content="Magikarp Tycoon – der Cookie-Clicker-Klon im OnlyFish-Gewand. 10 Gebäude, Meilensteine, Erfolge und Prestige. Klick dich zum Gyarados." />
-<link rel="icon" type="image/png" href="assets/favicon.png" />
-<meta property="og:title" content="Magikarp Tycoon 🐟" />
-<meta property="og:description" content="Cookie-Clicker-Klon mit 10 Gebäuden, Meilensteinen und Prestige. Jetzt Blubber farmen." />
-<meta property="og:image" content="assets/magikarp-hero.jpg" />
+<title>Magikarp Tycoon 🐟 – OnlyFish</title>
+<meta name="description" content="Magikarp Tycoon: klicken, Gebäude kaufen, Relikte sammeln und zu Mega Gyarados aufsteigen." />
+<link rel="icon" href="assets/favicon.png" />
+<link rel="canonical" href="https://onlyfish.men/spiel.html" />
+<meta property="og:title" content="Magikarp Tycoon 🐟 – OnlyFish" />
+<meta property="og:description" content="Der Fisch-Clicker: klicken, Gebäude kaufen, Relikte sammeln, Mega Gyarados werden." />
 <meta property="og:type" content="website" />
-<meta name="theme-color" content="#00aff0" />
-<script>
-/* Theme sofort setzen, damit die Seite nicht weiss aufblitzt.
-   Die volle Logik steckt in assets/theme.js. */
-(function(){try{var t=localStorage.getItem("onlyfish.theme");
-if(t!=="dark"&&t!=="light"){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}
-if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
-</script>
 <link rel="stylesheet" href="assets/style.css" />
 <link rel="stylesheet" href="assets/spiel.css" />
+<script>
+/* Theme vor dem ersten Render setzen, sonst blitzt die Seite weiss auf. */
+(function(){try{var t=localStorage.getItem("onlyfish.theme");
+if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t);
+else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)
+document.documentElement.setAttribute("data-theme","dark");}catch(e){}})();
+</script>
+<meta name="theme-color" content="#00aff0" />
 </head>
 <body class="game-page">
-
-<header>
-  <div class="nav-inner">
-    <a class="logo" href="index.html"><span class="fish">🐟</span> Only<span>Fish</span></a>
-    <nav class="nav-links">
-      <a href="index.html#profil">Profil</a>
-      <a href="index.html#beitraege">Beiträge</a>
-      <a href="spiel.html" class="active">Spiel</a>
-      <a href="index.html#befehl">Chat-Befehl</a>
-      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Zu dunklem Design wechseln" title="Zu dunklem Design wechseln"><span class="i-moon" aria-hidden="true">🌙</span><span class="i-sun" aria-hidden="true">☀️</span></button>
-      <button class="btn btn-primary btn-sm" onclick="location.href='index.html#abo'">Abtauchen 💦</button>
-    </nav>
-  </div>
-</header>
 
 <main class="game-shell">
   <div class="game-titlebar">
     <div>
-      <h1>🎮 Magikarp Tycoon</h1>
-      <p class="sub">Klicken, Gebäude kaufen, aufsteigen. Gyarados gibt's nach <strong>4 Mio.</strong> Blubber. 🐉</p>
+      <h1>Magikarp Tycoon</h1>
+      <p class="sub">Klicken, Gebäude kaufen, Relikte sammeln. Gyarados gibt's bei <strong>4 Mio.</strong> Blubber.</p>
     </div>
-    <a class="btn btn-ghost btn-sm back-link" href="index.html">← Zurück zur Seite</a>
+    <div class="titlebar-actions">
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Zu dunklem Design wechseln" title="Zu dunklem Design wechseln"><span class="i-moon" aria-hidden="true">🌙</span><span class="i-sun" aria-hidden="true">☀️</span></button>
+      <a class="btn btn-ghost btn-sm back-link" href="index.html">← Zurück</a>
+    </div>
   </div>
 
   <div class="ty-game" id="tyGame">
-      <!-- LINKS: Klickbereich -->
-      <div class="ty-left">
-        <div class="ty-fishwrap" id="tyFishWrap">
-          <div class="ty-fish" id="tyFish" role="button" tabindex="0" aria-label="Magikarp fuettern">
-            <img id="tyFishImg" src="assets/magikarp-avatar.jpg" alt="Magikarp" />
+
+    <!-- ================= LINKE SPALTE: Klicken ================= -->
+    <section class="ty-left" aria-label="Klickbereich">
+      <div class="ty-stats-strip">
+        <div class="ty-res-main">
+          <span class="ty-res-label">Blubber</span>
+          <strong id="tyBank">0</strong>
+        </div>
+        <div class="ty-res-sub">
+          <div><span>pro Sekunde</span><b id="tyCps">0/s</b></div>
+          <div><span>pro Klick</span><b id="tyPerClick">1</b></div>
+        </div>
+        <div class="ty-res-crit off" id="tyCritRow">
+          <span>⚡ Krit</span><b id="tyCrit">0 %</b>
+        </div>
+      </div>
+
+      <div class="ty-fishwrap" id="tyFishWrap">
+        <div class="ty-fish sprite" id="tyFish" role="button" tabindex="0" aria-label="Karpfen füttern">
+          <img id="tyFishImg" src="assets/karpfen/mini-rot.gif" alt="Baby-Karpfen" />
+        </div>
+      </div>
+
+      <div class="ty-badges">
+        <span class="ty-season" id="tySeason">🌤 ruhiges Wetter</span>
+      </div>
+
+      <div class="ty-buffs empty" id="tyBuffs"></div>
+
+      <div class="ty-evo">
+        <div class="ty-evo-bar"><div id="tyEvoFill"></div></div>
+        <span id="tyEvoLabel">Gyarados bei 4 Mio. · 0 %</span>
+      </div>
+
+      <div class="ty-skinbox">
+        <div class="ty-skinhead">
+          <span>Dein Karpfen</span>
+          <b id="tySkinLabel">Automatik</b>
+        </div>
+        <div class="ty-skins" id="tySkins"></div>
+      </div>
+
+      <div class="ty-progress" id="tyProgress">
+        <img src="assets/karpfen/mini-rot.gif" alt="" />
+        <div class="ty-progress-body">
+          <span>0 / 15</span>
+          <b>Laich-Grube</b>
+          <div class="ty-progress-bar"><i style="width:0%"></i></div>
+        </div>
+      </div>
+
+      <p class="ty-msg" id="tyMsg" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- ================= RECHTE SPALTE: Shop ================= -->
+    <section class="ty-right" aria-label="Shop">
+      <div class="ty-tabbar" role="tablist">
+        <button class="ty-tab active" data-tab="buildings" type="button" role="tab" aria-selected="true">🏗️ Gebäude</button>
+        <button class="ty-tab" data-tab="upgrades" type="button" role="tab" aria-selected="false">⬆️ Upgrades <span id="tyUpgCount">0/0</span></button>
+        <button class="ty-tab" data-tab="achievements" type="button" role="tab" aria-selected="false">🏆 Erfolge <span id="tyAchCount">0/0</span></button>
+        <button class="ty-tab" data-tab="prestige" type="button" role="tab" aria-selected="false">🌀 Relikte <span id="tyPrestBadge" class="ty-badge" hidden></span></button>
+        <button class="ty-tab" data-tab="stats" type="button" role="tab" aria-selected="false">📊 Statistik</button>
+      </div>
+
+      <div class="ty-pane" id="tyPane-buildings">
+        <div class="ty-pane-head">
+          <strong>Gebäude</strong>
+          <button class="ty-shopbtn" type="button" id="tyShopBtn">Kaufen: 1</button>
+        </div>
+        <div class="ty-list" id="tyBuildings"></div>
+      </div>
+
+      <div class="ty-pane hidden" id="tyPane-upgrades">
+        <div class="ty-pane-head">
+          <strong>Upgrades</strong>
+          <small>erscheinen nach und nach</small>
+        </div>
+        <div class="ty-list" id="tyUpgrades"></div>
+      </div>
+
+      <div class="ty-pane hidden" id="tyPane-achievements">
+        <div class="ty-pane-head">
+          <strong>Erfolge</strong>
+          <small>jeder Erfolg gibt Bonus</small>
+        </div>
+        <div class="ty-achs" id="tyAchievements"></div>
+      </div>
+
+      <div class="ty-pane hidden" id="tyPane-prestige">
+        <div class="ty-pane-head">
+          <strong>Relikte</strong>
+          <small id="tyMegaNote">Ziel: MEGA GYARADOS</small>
+        </div>
+        <div class="ty-prest-top">
+          <div class="ty-prest-box">
+            <span>Prestige-Level</span>
+            <b id="tyPrestLvl">0</b>
+            <small>+1 % Pro Sekunde pro Level</small>
+          </div>
+          <div class="ty-prest-box">
+            <span>Mega-Kerne</span>
+            <b id="tyCores">0</b>
+            <small>für Relikte ausgeben</small>
           </div>
         </div>
-
-        <div class="ty-badges">
-          <span class="ty-season" id="tySeason">🌤 ruhiges Wetter</span>
+        <div class="ty-cores" id="tyPrestige"></div>
+        <div class="ty-ascend">
+          <p id="tyAscendInfo">Prestige: steige auf für einen dauerhaften Bonus.</p>
+          <button class="btn btn-primary btn-sm" type="button" id="tyAscendBtn">🌀 Aufsteigen</button>
+          <span class="ty-asc-bonus">aktueller Bonus: <b id="tyAscBonus">+0 %</b></span>
         </div>
+      </div>
 
-        <div class="ty-buffs empty" id="tyBuffs"></div>
-
-        <div class="ty-res">
-          <div class="ty-res-main">
-            <span>Blubber</span>
-            <strong id="tyBank">0</strong>
-          </div>
-          <div class="ty-res-side">
-            <div><span>pro Sekunde</span><b id="tyCps">0/s</b></div>
-            <div><span>pro Klick</span><b id="tyPerClick">1</b></div>
-          </div>
-          <div class="ty-res-crit off" id="tyCritRow">
-            <span>⚡ Kritische Welle</span><b id="tyCrit">0 %</b>
-          </div>
-        </div>
-
-        <div class="ty-evo">
-          <div class="ty-evo-bar"><div id="tyEvoFill"></div></div>
-          <span id="tyEvoLabel">Evolution bei 4 Mio. Blubber · 0 %</span>
-        </div>
-
-        <p class="ty-msg" id="tyMsg"></p>
-
-        <div class="ty-actions">
-          <button class="btn btn-ghost btn-sm" type="button" id="tyHelpBtn">❓ So geht's</button>
+      <div class="ty-pane hidden" id="tyPane-stats">
+        <div class="ty-pane-head"><strong>Statistik</strong></div>
+        <div class="ty-stats" id="tyStats"></div>
+        <div class="ty-danger">
           <button class="btn btn-ghost btn-sm" type="button" id="tyResetBtn">🧹 Alles löschen</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="tyHelpBtn">❓ So geht's</button>
         </div>
       </div>
-
-      <!-- RECHTS: Shop -->
-      <div class="ty-right">
-        <div class="ty-tabs" role="tablist">
-          <button class="ty-tab active" data-tab="buildings" type="button" role="tab">🏗 Gebäude</button>
-          <button class="ty-tab" data-tab="upgrades" type="button" role="tab">⬆️ Upgrades <span id="tyUpgCount">–</span></button>
-          <button class="ty-tab" data-tab="achievements" type="button" role="tab">🏆 Erfolge <span id="tyAchCount">0/20</span></button>
-          <button class="ty-tab" data-tab="prestige" type="button" role="tab">🌀 Prestige <span id="tyPrestBadge" class="ty-badge" hidden></span></button>
-          <button class="ty-tab" data-tab="stats" type="button" role="tab">📊 Statistik</button>
-        </div>
-
-        <div class="ty-pane" id="tyPane-buildings">
-          <div class="ty-pane-head">
-            <strong>Gebäude</strong>
-            <button class="ty-shopbtn" type="button" id="tyShopBtn">Kaufen: 1</button>
-          </div>
-          <div class="ty-list" id="tyBuildings"></div>
-        </div>
-
-        <div class="ty-pane hidden" id="tyPane-upgrades">
-          <div class="ty-pane-head">
-            <strong>Upgrades</strong>
-            <span>einmalig, dauerhaft</span>
-          </div>
-          <div class="ty-list" id="tyUpgrades"></div>
-        </div>
-
-        <div class="ty-pane hidden" id="tyPane-achievements">
-          <div class="ty-pane-head">
-            <strong>Erfolge</strong>
-            <span>jeder Erfolg gibt Produktionsbonus</span>
-          </div>
-          <div class="ty-achs" id="tyAchievements"></div>
-        </div>
-
-        <div class="ty-pane hidden" id="tyPane-prestige">
-          <div class="ty-pane-head">
-            <strong>Prestige-Baum</strong>
-            <span>dauerhaft, überlebt jeden Aufstieg</span>
-          </div>
-
-          <div class="ty-core-top">
-            <div class="ty-core-stat">
-              <span>Prestige-Level</span>
-              <b id="tyPrestLvl">0</b>
-              <small>je +1 % Produktion, wird nie ausgegeben</small>
-            </div>
-            <div class="ty-core-stat">
-              <span>Mega-Kerne</span>
-              <b id="tyCores">0</b>
-              <small>zum Ausgeben im Baum</small>
-            </div>
-          </div>
-
-          <p class="ty-core-note" id="tyMegaNote">Ziel: MEGA GYARADOS</p>
-          <div class="ty-cores" id="tyPrestige"></div>
-
-          <div class="ty-ascend">
-            <p id="tyAscendInfo">Prestige: steige auf für einen permanenten Bonus.</p>
-            <button class="btn btn-primary btn-sm" type="button" id="tyAscendBtn">🌀 Aufsteigen</button>
-            <span class="ty-asc-bonus">aktueller Bonus: <b id="tyAscBonus">+0 %</b></span>
-          </div>
-        </div>
-
-        <div class="ty-pane hidden" id="tyPane-stats">
-          <div class="ty-pane-head"><strong>Statistik</strong></div>
-          <div class="ty-stats" id="tyStats"></div>
-        </div>
-      </div>
-    </div>
+    </section>
   </div>
 
+  <!-- ================= Leaderboard ================= -->
   <div class="lb-box">
     <div class="lb-title"><strong>🏆 Blubber-Leaderboard</strong><span id="lbCount">leer</span></div>
     <form class="lb-form" id="lbForm" autocomplete="off" onsubmit="submitScore(event)">
@@ -182,7 +184,6 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
 <div id="toast"></div>
 <div id="tyToast" role="status" aria-live="polite"></div>
 
-<!-- Modal (wird fuer die Spiel-Hilfe gebraucht) -->
 <div id="modalBackdrop" class="modal-backdrop" onclick="closeModalOnBg(event)">
   <div class="modal" id="modalBox">
     <div class="modal-emoji" id="modalEmoji">🎣</div>

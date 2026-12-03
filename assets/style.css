@@ -264,27 +264,14 @@
   .ty-buff{font-size:.68rem;font-weight:900;background:#fff1f2;color:#e11d48;border-radius:999px;padding:3px 9px;border:1px solid #fecdd3;animation:tyPulse 1s infinite alternate}
   @keyframes tyPulse{from{opacity:.75}to{opacity:1}}
 
-  .ty-res{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-top:4px}
-  .ty-res-main span{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:800}
-  .ty-res-main strong{display:block;font-size:1.5rem;font-weight:900;color:var(--primary-dark);line-height:1.15}
-  .ty-res-side{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
-  .ty-res-side div{display:flex;flex-direction:column;gap:1px}
-  .ty-res-side span{font-size:.62rem;color:var(--muted);font-weight:700;text-transform:uppercase}
-  .ty-res-side b{font-size:.86rem;font-weight:900}
   .ty-res-crit{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);font-size:.66rem}
   .ty-res-crit span{color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.03em}
   .ty-res-crit b{font-size:.82rem;font-weight:900;color:#e11d48}
   .ty-res-crit.off{display:none}
 
   /* Verkaufen-Knopf in der Gebaeude-Zeile */
-  .ty-bld-sell{flex-shrink:0;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer;font-size:.78rem;line-height:1;padding:0;margin-left:2px;opacity:0;transition:opacity .15s,border-color .15s,background .15s}
-  .ty-bld.owned .ty-bld-sell{opacity:1}
-  .ty-bld-sell:hover{border-color:#e11d48;background:#fff1f2}
-  .ty-bld-sell[hidden]{display:none}
 
   /* Erfolgs-Fortschritt im Erfolgs-Kaestchen */
-  .ty-ach-prog{font-size:.55rem;font-weight:800;color:#94a3b8;line-height:1.1;margin-top:1px}
-  .ty-ach.tracked{background:var(--surface-2);border-style:dashed}
 
   .ty-evo{margin-top:10px;text-align:left}
   .ty-evo-bar{height:12px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin-bottom:4px}
@@ -312,38 +299,9 @@
   .ty-shopbtn:hover{border-color:var(--primary)}
   .ty-list{max-height:380px;overflow-y:auto;padding-right:3px}
 
-  .ty-bld{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1.5px solid var(--border);background:var(--surface);border-radius:11px;padding:8px 10px;margin-bottom:6px;cursor:pointer;font-family:inherit;transition:.13s}
-  .ty-bld:hover.locked{cursor:not-allowed}
-  .ty-bld:hover:not(.locked){border-color:var(--primary);transform:translateY(-1px)}
-  .ty-bld.locked{opacity:.5;background:var(--surface-2)}
-  .ty-bld-icon{font-size:1.15rem;width:24px;text-align:center;flex-shrink:0}
-  .ty-bld-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-  .ty-bld-body strong{font-size:.8rem;font-weight:800}
-  .ty-bld-body small{font-size:.67rem;color:var(--muted);line-height:1.25}
-  .ty-bld-right{display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex-shrink:0}
-  .ty-bld-cost{font-size:.76rem;font-weight:900;color:var(--gold-text)}
-  .ty-bld-cost.tooMuch{color:var(--danger-text,#b91c1c)}
-  .ty-bld-count{font-size:.64rem;font-weight:900;color:#fff;background:#94a3b8;border-radius:999px;padding:0 7px;min-width:16px;text-align:center}
-  .ty-bld-count.empty{display:none}
-  .ty-bld:hover:not(.locked) .ty-bld-count{background:var(--primary)}
 
-  .ty-upg{display:flex;align-items:center;gap:9px;width:100%;text-align:left;border:1.5px solid var(--note-border);background:var(--note);border-radius:11px;padding:8px 10px;margin-bottom:6px;cursor:pointer;font-family:inherit;transition:.13s}
-  .ty-upg:hover:not(.locked){border-color:var(--gold);transform:translateY(-1px)}
-  .ty-upg.locked{opacity:.55;cursor:not-allowed;background:var(--surface-2);border-color:var(--border)}
-  .ty-upg-icon{font-size:1.15rem;width:24px;text-align:center;flex-shrink:0}
-  .ty-upg-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
-  .ty-upg-body strong{font-size:.8rem;font-weight:800}
-  .ty-upg-body small{font-size:.67rem;color:var(--muted)}
-  .ty-upg-cost{font-size:.76rem;font-weight:900;color:var(--gold-text);white-space:nowrap;flex-shrink:0}
   .ty-empty{font-size:.75rem;color:var(--muted);text-align:center;padding:16px 6px;line-height:1.4}
 
-  .ty-achs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;max-height:380px;overflow-y:auto}
-  .ty-ach{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);text-align:center}
-  .ty-ach.got{background:var(--ach-got);border-color:var(--note-border);box-shadow:0 1px 6px rgba(255,184,0,.2)}
-  .ty-ach-icon{font-size:1.15rem;filter:grayscale(1);opacity:.5}
-  .ty-ach.got .ty-ach-icon{filter:none;opacity:1}
-  .ty-ach-name{font-size:.6rem;font-weight:800;color:var(--muted);line-height:1.15}
-  .ty-ach.got .ty-ach-name{color:var(--text)}
 
   .ty-stats{display:flex;flex-direction:column;gap:2px;max-height:250px;overflow-y:auto}
   .ty-stat{display:flex;justify-content:space-between;gap:10px;font-size:.76rem;padding:4px 6px;border-radius:6px}
@@ -740,3 +698,196 @@ html[data-theme="dark"] .post-tag{background:var(--post-tag-bg);color:var(--post
 html[data-theme="dark"] .karp-tile{background:var(--surface-3)}
 html[data-theme="dark"] .karp-fbtn{background:var(--surface-3)}
 html[data-theme="dark"] .karp-big img{background:var(--surface-3)}
+
+/* ==========================================================
+   TYCOON 2 - Bausteine der neuen Spielseite
+   Ergaenzt die alten .ty-* Regeln. Die alte .ty-bld / .ty-upg
+   Struktur ist entfernt, weil tycoon.js jetzt .ty-row / .ty-up
+   / .ty-relic ausgibt.
+   ========================================================== */
+
+/* ---- Werte-Streifen oben links ---- */
+.ty-stats-strip{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:10px 12px;margin-bottom:10px;text-align:left;
+}
+.ty-res-label{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:800}
+.ty-res-main strong{display:block;font-size:1.6rem;font-weight:900;color:var(--primary-dark);line-height:1.1}
+.ty-res-sub{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.ty-res-sub div{display:flex;flex-direction:column;gap:1px}
+.ty-res-sub span{font-size:.6rem;color:var(--muted);font-weight:700;text-transform:uppercase}
+.ty-res-sub b{font-size:.85rem;font-weight:900}
+
+/* ---- Klick-Fisch: Sprite statt Foto ---- */
+.ty-fish.sprite img{
+  border-radius:16px;background:var(--surface-2);object-fit:contain;padding:10px;
+  image-rendering:pixelated;border-color:var(--border);
+}
+.ty-fish.photo img{border-radius:50%;object-fit:cover;image-rendering:auto;padding:0}
+
+/* ---- Sprite-Auswahl ---- */
+.ty-skinbox{margin-top:10px;text-align:left}
+.ty-skinhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+.ty-skinhead span{font-size:.62rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800}
+.ty-skinhead b{font-size:.68rem;font-weight:900;color:var(--primary-dark)}
+.ty-skins{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.ty-skin{
+  aspect-ratio:1/1;border:1.5px solid var(--border);border-radius:7px;
+  background:var(--surface-2);cursor:pointer;padding:2px;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:.13s;
+}
+.ty-skin img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+.ty-skin:hover{border-color:var(--primary);transform:translateY(-1px)}
+.ty-skin.on{border-color:var(--primary);background:var(--primary-light);box-shadow:0 0 0 2px var(--primary-light)}
+
+/* ---- Gebaeude-Zeile ---- */
+.ty-row{
+  display:flex;align-items:center;gap:9px;width:100%;
+  border:1.5px solid var(--border);background:var(--surface);border-radius:11px;
+  padding:6px 8px;margin-bottom:6px;transition:.13s;
+}
+.ty-row.dim{opacity:.55}
+.ty-row:hover{border-color:var(--primary)}
+.ty-row-pic{
+  flex-shrink:0;width:42px;height:42px;border-radius:9px;background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.ty-row-pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.ty-row-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+.ty-row-info strong{font-size:.78rem;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ty-row-info small{font-size:.63rem;color:var(--muted);line-height:1.2}
+.ty-row-count{
+  flex-shrink:0;min-width:22px;text-align:center;font-size:.7rem;font-weight:900;
+  color:#fff;background:#94a3b8;border-radius:999px;padding:1px 6px;
+}
+.ty-row-count:empty{display:none}
+.ty-buy{
+  flex-shrink:0;border:1.5px solid var(--note-border);background:var(--note);
+  border-radius:8px;padding:6px 9px;font-size:.72rem;font-weight:900;font-family:inherit;
+  color:var(--gold-text);cursor:pointer;min-width:74px;transition:.13s;
+}
+.ty-buy:hover:not(.off){border-color:var(--gold);transform:translateY(-1px)}
+.ty-buy.off{opacity:.5;cursor:not-allowed;border-color:var(--border);background:var(--surface-2);color:var(--muted)}
+.ty-sell{
+  flex-shrink:0;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--border);
+  background:var(--surface);cursor:pointer;font-size:.85rem;line-height:1;padding:0;
+  font-family:inherit;color:var(--muted);transition:.13s;
+}
+.ty-sell:hover{border-color:var(--danger,#e11d48);background:var(--danger-bg,#fff1f2);color:#e11d48}
+
+/* ---- Upgrade-Zeile ---- */
+.ty-up{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  border:1.5px solid var(--note-border);background:var(--note);border-radius:11px;
+  padding:7px 9px;margin-bottom:6px;cursor:pointer;font-family:inherit;transition:.13s;
+}
+.ty-up:hover:not(.off){border-color:var(--gold);transform:translateY(-1px)}
+.ty-up.off{opacity:.55;cursor:not-allowed;background:var(--surface-2);border-color:var(--border)}
+.ty-up-ic{
+  flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;overflow:hidden;
+}
+.ty-up-ic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.ty-up-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ty-up-body strong{font-size:.78rem;font-weight:800;line-height:1.2}
+.ty-up-body small{font-size:.64rem;color:var(--muted);line-height:1.2}
+.ty-up-price{font-size:.74rem;font-weight:900;color:var(--gold-text);white-space:nowrap;flex-shrink:0}
+
+/* ---- Erfolg-Kachel ---- */
+.ty-achs{display:grid;grid-template-columns:1fr;gap:5px;max-height:420px;overflow-y:auto}
+.ty-ach{
+  display:flex;align-items:center;gap:8px;padding:6px 8px;
+  border:1.5px solid var(--border);border-radius:10px;background:var(--surface-2);text-align:left;
+}
+.ty-ach.got{background:var(--ach-got);border-color:var(--note-border);box-shadow:0 1px 6px rgba(255,184,0,.2)}
+.ty-ach-ic{
+  flex-shrink:0;width:28px;height:28px;border-radius:8px;display:flex;
+  align-items:center;justify-content:center;font-size:1rem;background:var(--surface);
+  filter:grayscale(1);opacity:.55;
+}
+.ty-ach.got .ty-ach-ic{filter:none;opacity:1}
+.ty-ach-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:0}
+.ty-ach-body strong{font-size:.74rem;font-weight:800;color:var(--muted);line-height:1.2}
+.ty-ach.got .ty-ach-body strong{color:var(--text)}
+.ty-ach-body small{font-size:.62rem;color:var(--muted);line-height:1.2}
+.ty-ach-bar{flex-shrink:0;width:48px;height:6px;border-radius:999px;background:var(--border);overflow:hidden}
+.ty-ach-bar i{display:block;height:100%;background:var(--primary);border-radius:999px;transition:width .3s}
+
+/* ---- Relikte ---- */
+.ty-prest-top{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ty-prest-box{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:8px 10px;text-align:left}
+.ty-prest-box span{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800}
+.ty-prest-box b{display:block;font-size:1.25rem;font-weight:900;color:#7c3aed;line-height:1.15}
+.ty-prest-box small{font-size:.6rem;color:var(--muted);line-height:1.2}
+.ty-cores{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto}
+.ty-relic{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+  border:1.5px solid var(--border);background:var(--surface);border-radius:11px;
+  padding:7px 9px;cursor:pointer;font-family:inherit;transition:.13s;
+}
+.ty-relic:hover:not(.locked):not(.got){border-color:#8b5cf6;transform:translateY(-1px)}
+.ty-relic.locked{opacity:.55;cursor:not-allowed;background:var(--surface-2)}
+.ty-relic.got{background:var(--primary-light);border-color:#8b5cf6;cursor:default}
+.ty-relic-ic{
+  flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.ty-relic.got .ty-relic-ic{background:#8b5cf6;color:#fff}
+.ty-relic-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ty-relic-body strong{font-size:.78rem;font-weight:800;line-height:1.2}
+.ty-relic-body small{font-size:.64rem;color:var(--muted);line-height:1.2}
+.ty-relic-cost{font-size:.7rem;font-weight:900;color:#7c3aed;white-space:nowrap;flex-shrink:0}
+
+/* ---- Blubber-Ball ---- */
+.ty-ball{
+  position:fixed;z-index:400;width:58px;height:58px;border-radius:50%;border:none;
+  cursor:pointer;background:transparent;padding:0;
+  animation:tyBall 1.6s ease-in-out infinite alternate;
+}
+.ty-ball img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;
+  filter:drop-shadow(0 0 12px rgba(251,191,36,.9))}
+.ty-ball:hover{transform:scale(1.12)}
+@keyframes tyBall{
+  from{transform:translateY(0) rotate(-6deg)}
+  to{transform:translateY(-12px) rotate(6deg)}
+}
+@media (prefers-reduced-motion: reduce){ .ty-ball{animation:none} }
+
+/* ---- Statistik / Gefahrenzone ---- */
+.ty-danger{display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
+.ty-danger .btn{flex:1;justify-content:center;font-size:.72rem;padding:7px 4px}
+
+/* ---- Dark Mode: neue Bausteine ---- */
+html[data-theme="dark"] .ty-row{background:var(--surface)}
+html[data-theme="dark"] .ty-fish.sprite img{background:var(--surface-3)}
+html[data-theme="dark"] .ty-row-pic,
+html[data-theme="dark"] .ty-up-ic,
+html[data-theme="dark"] .ty-relic-ic,
+html[data-theme="dark"] .ty-ach-ic,
+html[data-theme="dark"] .ty-skin{background:var(--surface-3)}
+html[data-theme="dark"] .ty-buy{background:var(--surface-2)}
+html[data-theme="dark"] .ty-up{background:var(--surface-2)}
+html[data-theme="dark"] .ty-relic.got{background:rgba(139,92,246,.18)}
+html[data-theme="dark"] .ty-prest-box b{color:#a78bfa}
+html[data-theme="dark"] .ty-relic-cost{color:#a78bfa}
+
+/* ---- Mobil ---- */
+@media (max-width:520px){
+  .ty-skins{grid-template-columns:repeat(6,1fr);max-height:110px}
+  .ty-buy{min-width:64px;font-size:.68rem;padding:6px 7px}
+  .ty-row-pic{width:36px;height:36px}
+  .ty-ach-bar{width:36px}
+}
+
+/* ---- Naechstes Ziel ---- */
+.ty-progress{
+  display:flex;align-items:center;gap:9px;margin-top:10px;text-align:left;
+  background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:8px 10px;
+}
+.ty-progress img{width:30px;height:30px;object-fit:contain;image-rendering:pixelated;flex-shrink:0}
+.ty-progress-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.ty-progress-body span{font-size:.6rem;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.ty-progress-body b{font-size:.76rem;font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ty-progress-bar{height:5px;border-radius:999px;background:var(--border);overflow:hidden;margin-top:3px}
+.ty-progress-bar i{display:block;height:100%;background:var(--primary);border-radius:999px;transition:width .3s}
+html[data-theme="dark"] .ty-progress{background:var(--surface-3)}
