@@ -35,7 +35,7 @@ Der Bot antwortet mit dem Link zu dieser Seite.
 - 💬 Fake-DM mit Auto-Antworten („Blub.")
 - 📋 `!onlyfish` kopieren, Countdown zum nächsten Stream (22:30 Uhr)
 - 🔴 **Echter Live-Status** über decapi.me (live/offline, Spiel, Titel, Uptime) + optionaler Stream-Embed
-- 🐟 **Karpfen-Sammlung:** 56 Magikarp-Sprites in der Sidebar, filterbar und seitenweise, 54 davon freischaltbar
+- 🐟 **Karpfen-Sammlung:** 104 Magikarp-Sprites in der Sidebar, filterbar und seitenweise, alle 104 freischaltbar – per Klick auf ein Video vom Kanal
 - 🌙 **Dark Mode:** Umschalter in der Kopfzeile beider Seiten, merkt sich die Wahl und folgt sonst der Systemeinstellung
 - ▶️ **YouTube-Kanal:** in Navigation, Hero, Profil, Footer und Modals verlinkt
 - 🎮 **Magikarp Tycoon:** vollwertiger Cookie-Clicker-Klon mit 12 Gebäuden, 67 Upgrades, 36 Erfolgen, Synergien, Jahreszeiten, Blubber-Bällen, wählbaren Karpfen-Sprites und 14 Relikten, die in **Mega Gyarados** gipfeln
@@ -201,25 +201,34 @@ Alle geladenen Werte werden auf endliche, nicht-negative Zahlen geprüft; unbeka
 
 ### Karpfen-Sammlung
 
-In der Sidebar sitzt eine Galerie mit **56 Sprites** in vier Gruppen, umschaltbar über Filter-Tabs:
+In der Sidebar sitzt eine Galerie mit **104 Unikaten** aus 291 eingereichten Dateien, umschaltbar über Filter-Tabs:
 
-| Filter | Anzahl | Beispiele |
+| Filter | Anzahl | Inhalt |
 |---|---|---|
-| 🎬 Animiert | 20 | `standard-*`, `spring-*`, `anim-huepfen-*`, `render-3d-*` |
-| 👾 Pixel | 30 | `mini-*` (32 px), `pixel-*` (48–96 px), `sitz-*`, `umriss*` |
-| 🎨 Render | 6 | `render-gold`, `render-hell`, `render-schmunzel`, `render-gross-*` |
+| 🎬 Animiert | 34 | echte GIF/WebP-Animationen, 2 bis 121 Frames |
+| 🎨 Porträt | 8 | große Renderings |
+| 👾 Pixel | 62 | kleine Sprites in verschiedenen Posen |
 
-Zuerst sind nur **zwei frei** (`standard-rot`, `standard-gold`), die übrigen 54 sind als dunkle Silhouette zu sehen. Ein Klick auf eine gesperrte Kachel verrät, wie viele noch fehlen; „Alle freischalten" gibt alles auf einmal frei. Die Auswahl liegt in `localStorage` unter `onlyfish.karpfen` – **getrennt** vom Spielstand, damit sie beim Aufstieg oder Reset nicht verloren geht.
+**Freischalten:** Ein Klick auf einen gesperrten Karpfen öffnet ein **zufälliges Video vom Kanal** in einem neuen Tab. Erst wenn das Fenster wirklich aufgeht, ist der Karpfen frei — der Klick selbst schaltet also nichts frei, der erfolgreiche `window.open` schon.
 
-- **Seitenweise:** Es werden immer **16 Kacheln** gezeigt, „Mehr anzeigen" holt die nächsten. Bei 56 Bildern wäre eine endlose Wand in der Sidebar unbrauchbar.
-- **Lazy Loading:** Die Grafiken tragen `data-src` und werden erst per `IntersectionObserver` geladen, wenn die Galerie in Sicht kommt; beim Filtern wird der sichtbare Rest nachgeladen. Ohne `IntersectionObserver` lädt alles sofort.
-- **Raster:** 4 Spalten, unter 420 px mit engerem Abstand. Quadratische Kacheln über `aspect-ratio`.
-- **`image-rendering: pixelated`** für Pixel-Sprites, `auto` für die 320 px-Renders – sonst wären die kleinen verwaschen und die großen verpixelt.
-- **Großansicht:** Klick auf eine freie Kachel öffnet das Modal mit Name und Dateinamen. Die Bildquelle wird gegen `^[a-z0-9._-]+\.(gif|png)$` geprüft, Namen laufen über `textContent` – nichts davon geht roh ins `innerHTML`.
+Blockiert der Popup-Blocker das Fenster, bleibt der Karpfen gesperrt und es erscheint ein Hinweis mit Direktlink zum Kanal. Das ist Absicht: sonst wäre die Sammlung mit einem Klick komplett, ohne dass je ein Video lief.
 
-**Aufräumarbeit an den 99 neuen Dateien:** Von 87 PNGs blieben nach md5- und formnormalisierter Ähnlichkeitsprüfung **45 Gruppen** übrig (Farbvarianten und Standbilder derselben Animation zählen zusammen). Je Gruppe wurde ein Vertreter eingebaut – bevorzugt die animierte, sonst die größere Fassung. Die 7 320–512 px-Renders wurden auf **320 px** geschrumpft, die beiden 384 px-3D-Bilder zu **200 px/30 Frames** komprimiert.
+**Frei gewordene Karpfen** öffnen beim Klick ihre Großansicht und lassen sich als **Profilbild** setzen (`onlyfish.karpfen.avatar`). Die Freischaltungen liegen unter `onlyfish.karpfen` – **getrennt** vom Spielstand, damit sie Aufstieg und Reset überleben.
 
-14 Sprites hatten einen **eingebrannten weißen Hintergrund**. Der wurde per Flood-Fill vom Rand entfernt (nicht per Farb-Schwelle, sonst wären die hellen Flossen von `render-hell` durchlöchert worden) und die Kantenreste geputzt. Die Galerie liegt jetzt bei **1,44 MB**.
+- **Seitenweise:** immer **20 Kacheln**, „Mehr anzeigen" holt die nächsten.
+- **Lazy Loading:** Kacheln entstehen erst aus `assets/karpfen-galerie.json`, die Bilder tragen `data-src` und werden per `IntersectionObserver` geladen. Ohne die JSON zeigt die Galerie einen ehrlichen Hinweis statt einer kaputten Wand.
+- **Sicherheit:** Dateinamen werden gegen `^[a-z0-9._-]+\.(gif|png|webp)$` geprüft, Namen laufen über `textContent` – nichts davon geht roh ins `innerHTML`.
+
+**Wie aus 291 Dateien 104 wurden** (`scripts/build_karpfen.py`):
+
+1. Jede Datei wurde auf 48×48 normalisiert (Transparenz auf Weiß) und paarweise verglichen – auch über alte und neue Dateinamen hinweg.
+2. Alles unter einer mittleren Farbdifferenz von 6,0 landete in derselben Gruppe. Das ergab **104 Motive**; 0,0 heißt wirklich bitgleich.
+3. Je Gruppe blieb ein Vertreter: Animation vor WebP vor GIF vor dem größten PNG. Reine Auflösungsvarianten fielen damit weg, andere Posen blieben.
+4. Die 14 schwersten Animationen (bis 1,9 MB, 512 px) wurden auf **240 px** geschrumpft und als WebP gespeichert.
+
+Ergebnis: **6,3 MB** statt 39 MB, ohne ein Motiv zu verlieren.
+
+**Wichtig fürs Spiel:** `tycoon.js` benutzte 19 feste Sprite-Dateinamen. Das Build-Skript findet für jeden davon die bildgleiche neue Datei und schreibt sie ein — 19 von 19 exakt zugeordnet. Ohne diesen Schritt hätte das Spiel nach dem Aufräumen keine Bilder mehr gehabt.
 
 ### Dark Mode
 ### Dark Mode
