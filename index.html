@@ -81,7 +81,7 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
       <div class="profile-banner">Frisch aus dem Teich – glänzende Schuppen inklusive ✨</div>
       <div class="profile-body">
         <div class="avatar-row">
-          <div class="avatar"><img src="assets/magikarp-avatar.jpg" alt="Magikarp Mike Avatar" onerror="this.parentElement.innerHTML='🐟'" /></div>
+          <div class="avatar"><img id="profilAvatar" src="assets/magikarp-avatar.jpg" alt="Magikarp Mike Avatar" onerror="this.parentElement.innerHTML='🐟'" /></div>
           <div class="status-pill" id="profileStatus">● Status wird geladen…</div>
         </div>
         <h1 class="profile-name">Magikarp Mike <span class="verified">✓</span></h1>
@@ -279,245 +279,20 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
 
     <!-- KARPFEN-GALERIE -->
     <section class="card side-box" id="karpfen">
-      <h3>🐟 Karpfen-Sammlung <span class="karp-count" id="karpCount">2 / 56</span></h3>
-      <p class="sub">Alle Sprites. Manche sind gesperrt – klick drauf.</p>
+      <h3>🐟 Karpfen-Sammlung <span class="karp-count" id="karpCount">0 / 0</span></h3>
+      <p class="sub">Gesperrte Karpfen öffnen beim Klick ein Video vom Kanal – danach sind sie frei. Freie Karpfen lassen sich als Profilbild wählen.</p>
 
       <div class="karp-filter" id="karpFilter" role="tablist">
         <button class="karp-fbtn active" data-art="alle" type="button" role="tab">Alle</button>
         <button class="karp-fbtn" data-art="anim" type="button" role="tab">🎬 Animiert</button>
+        <button class="karp-fbtn" data-art="render" type="button" role="tab">🎨 Porträt</button>
         <button class="karp-fbtn" data-art="pixel" type="button" role="tab">👾 Pixel</button>
-        <button class="karp-fbtn" data-art="render" type="button" role="tab">🎨 Render</button>
       </div>
 
-      <div class="karp-grid" id="karpGrid">
-        <button class="karp-tile" type="button" data-karp="standard-rot.gif" data-name="Standard Magikarp" data-art="anim">
-          <img data-src="assets/karpfen/standard-rot.gif" alt="Standard Magikarp" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile" type="button" data-karp="standard-gold.gif" data-name="Shiny Standard" data-art="anim">
-          <img data-src="assets/karpfen/standard-gold.gif" alt="Shiny Standard" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="quick-rot.gif" data-name="Zappel-Karpfen" data-art="anim">
-          <img data-src="assets/karpfen/quick-rot.gif" alt="Zappel-Karpfen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="quick-gold.gif" data-name="Shiny Zappler" data-art="anim">
-          <img data-src="assets/karpfen/quick-gold.gif" alt="Shiny Zappler" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="wackel-rot.gif" data-name="Wackel-Karpfen" data-art="anim">
-          <img data-src="assets/karpfen/wackel-rot.gif" alt="Wackel-Karpfen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="wackel-gold.gif" data-name="Shiny Wackler" data-art="anim">
-          <img data-src="assets/karpfen/wackel-gold.gif" alt="Shiny Wackler" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="liegend-rot.gif" data-name="Faul-Karpfen" data-art="anim">
-          <img data-src="assets/karpfen/liegend-rot.gif" alt="Faul-Karpfen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="liegend-gold.gif" data-name="Shiny Fauli" data-art="anim">
-          <img data-src="assets/karpfen/liegend-gold.gif" alt="Shiny Fauli" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="spring-rot.gif" data-name="Spring-Karpfen" data-art="anim">
-          <img data-src="assets/karpfen/spring-rot.gif" alt="Spring-Karpfen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="spring-gold.gif" data-name="Shiny Springer" data-art="anim">
-          <img data-src="assets/karpfen/spring-gold.gif" alt="Shiny Springer" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="froh-rot.gif" data-name="Glücks-Karpfen" data-art="anim">
-          <img data-src="assets/karpfen/froh-rot.gif" alt="Glücks-Karpfen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="froh-gold.gif" data-name="Shiny Glück" data-art="anim">
-          <img data-src="assets/karpfen/froh-gold.gif" alt="Shiny Glück" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="anim-huepfen-rot.gif" data-name="Hüpf-Karpfen" data-art="anim">
-          <img data-src="assets/karpfen/anim-huepfen-rot.gif" alt="Hüpf-Karpfen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="anim-huepfen-gold.gif" data-name="Hüpf-Karpfen (Shiny)" data-art="anim">
-          <img data-src="assets/karpfen/anim-huepfen-gold.gif" alt="Hüpf-Karpfen (Shiny)" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="anim-huepfen-2-gold.gif" data-name="Doppel-Hüpfer" data-art="anim">
-          <img data-src="assets/karpfen/anim-huepfen-2-gold.gif" alt="Doppel-Hüpfer" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="anim-wackeln-rot.gif" data-name="Zappel-Wackler" data-art="anim">
-          <img data-src="assets/karpfen/anim-wackeln-rot.gif" alt="Zappel-Wackler" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="anim-wackeln-gold.gif" data-name="Zappel-Wackler (Shiny)" data-art="anim">
-          <img data-src="assets/karpfen/anim-wackeln-gold.gif" alt="Zappel-Wackler (Shiny)" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="anim-krabbeln-gold.gif" data-name="Krabbel-Karpfen" data-art="anim">
-          <img data-src="assets/karpfen/anim-krabbeln-gold.gif" alt="Krabbel-Karpfen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="mini-rot.gif" data-name="Mini Rot" data-art="pixel">
-          <img data-src="assets/karpfen/mini-rot.gif" alt="Mini Rot" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="mini-gelb.gif" data-name="Mini Gelb" data-art="pixel">
-          <img data-src="assets/karpfen/mini-gelb.gif" alt="Mini Gelb" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="mini-gold.gif" data-name="Mini Shiny" data-art="pixel">
-          <img data-src="assets/karpfen/mini-gold.gif" alt="Mini Shiny" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="mini-glubsch.gif" data-name="Mini Glubsch" data-art="pixel">
-          <img data-src="assets/karpfen/mini-glubsch.gif" alt="Mini Glubsch" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="mini-grau.gif" data-name="Mini Grau" data-art="pixel">
-          <img data-src="assets/karpfen/mini-grau.gif" alt="Mini Grau" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-rot.gif" data-name="Pixel Rot" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-rot.gif" alt="Pixel Rot" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-rot-2.gif" data-name="Pixel Rot II" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-rot-2.gif" alt="Pixel Rot II" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-rot-3.gif" data-name="Pixel Rot III" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-rot-3.gif" alt="Pixel Rot III" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-rot-4.gif" data-name="Pixel Rot IV" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-rot-4.gif" alt="Pixel Rot IV" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-rot-5.gif" data-name="Pixel Rot V" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-rot-5.gif" alt="Pixel Rot V" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-gelb.gif" data-name="Pixel Gelb" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-gelb.gif" alt="Pixel Gelb" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-gold.gif" data-name="Pixel Shiny" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-gold.gif" alt="Pixel Shiny" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-gold-2.gif" data-name="Pixel Shiny II" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-gold-2.gif" alt="Pixel Shiny II" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-gold-3.gif" data-name="Pixel Shiny III" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-gold-3.gif" alt="Pixel Shiny III" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-orange.gif" data-name="Pixel Orange" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-orange.gif" alt="Pixel Orange" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-spitz.gif" data-name="Pixel Spitz" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-spitz.gif" alt="Pixel Spitz" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-schimmer.gif" data-name="Pixel Schimmer" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-schimmer.gif" alt="Pixel Schimmer" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-schlaf.gif" data-name="Pixel Schlaf" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-schlaf.gif" alt="Pixel Schlaf" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-staunen.gif" data-name="Pixel Staunen" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-staunen.gif" alt="Pixel Staunen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-freude.gif" data-name="Pixel Freude" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-freude.gif" alt="Pixel Freude" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-ruecken.gif" data-name="Pixel Rücken" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-ruecken.gif" alt="Pixel Rücken" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-glubsch-2.gif" data-name="Pixel Glubsch" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-glubsch-2.gif" alt="Pixel Glubsch" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-grau.gif" data-name="Pixel Grau" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-grau.gif" alt="Pixel Grau" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="pixel-grau-2.gif" data-name="Pixel Grau II" data-art="pixel">
-          <img data-src="assets/karpfen/pixel-grau-2.gif" alt="Pixel Grau II" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="freude-pixel.gif" data-name="Freude-Pixel" data-art="pixel">
-          <img data-src="assets/karpfen/freude-pixel.gif" alt="Freude-Pixel" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="umriss.gif" data-name="Umriss" data-art="pixel">
-          <img data-src="assets/karpfen/umriss.gif" alt="Umriss" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="umriss-2.gif" data-name="Umriss II" data-art="pixel">
-          <img data-src="assets/karpfen/umriss-2.gif" alt="Umriss II" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="sitz-klein.gif" data-name="Sitz-Karpfen" data-art="pixel">
-          <img data-src="assets/karpfen/sitz-klein.gif" alt="Sitz-Karpfen" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="sitz-gross.gif" data-name="Sitz-Karpfen groß" data-art="pixel">
-          <img data-src="assets/karpfen/sitz-gross.gif" alt="Sitz-Karpfen groß" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="sitz-gold.gif" data-name="Sitz-Karpfen Shiny" data-art="pixel">
-          <img data-src="assets/karpfen/sitz-gold.gif" alt="Sitz-Karpfen Shiny" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="render-3d-rot.gif" data-name="3D Magikarp" data-art="render">
-          <img data-src="assets/karpfen/render-3d-rot.gif" alt="3D Magikarp" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="render-3d-lila.gif" data-name="3D Magikarp lila" data-art="render">
-          <img data-src="assets/karpfen/render-3d-lila.gif" alt="3D Magikarp lila" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="render-rot.png" data-name="Porträt Rot" data-art="render">
-          <img data-src="assets/karpfen/render-rot.png" alt="Porträt Rot" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="render-gold.png" data-name="Porträt Shiny" data-art="render">
-          <img data-src="assets/karpfen/render-gold.png" alt="Porträt Shiny" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="render-hell.png" data-name="Porträt Hell" data-art="render">
-          <img data-src="assets/karpfen/render-hell.png" alt="Porträt Hell" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="render-schmunzel.png" data-name="Porträt Schmunzel" data-art="render">
-          <img data-src="assets/karpfen/render-schmunzel.png" alt="Porträt Schmunzel" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="render-gross-rot.png" data-name="Groß Rot" data-art="render">
-          <img data-src="assets/karpfen/render-gross-rot.png" alt="Groß Rot" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-        <button class="karp-tile locked" type="button" data-karp="render-gross-gold.png" data-name="Groß Shiny" data-art="render">
-          <img data-src="assets/karpfen/render-gross-gold.png" alt="Groß Shiny" width="72" height="72" loading="lazy" />
-          <span class="karp-lock" aria-hidden="true">🔒</span>
-        </button>
-      </div>
+      <div class="karp-grid" id="karpGrid" aria-live="polite"></div>
 
-      <button class="btn btn-ghost btn-sm karp-more hidden" type="button" id="karpMore" onclick="karpfenMehr()">Mehr anzeigen</button>
-      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:6px" onclick="unlockAllKarpfen()">🔓 Alle freischalten</button>
+      <button class="btn btn-ghost btn-sm karp-more hidden" type="button" id="karpMore">Mehr anzeigen</button>
+      <button class="btn btn-ghost btn-sm" style="width:100%;margin-top:6px" type="button" onclick="unlockAllKarpfen()">🔓 Alle freischalten</button>
     </section>
 
     <!-- ABO -->
@@ -675,32 +450,48 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
 
 
   /* ---------- KARPFEN-GALERIE ----------
-     56 Sprites. Nicht alle auf einmal zeigen: erst 16, dann "mehr".
-     Freigeschaltete liegen in localStorage (onlyfish.karpfen),
-     getrennt vom Spielstand und vom Prestige-Reset unberuehrt. */
-  const KARP_KEY = "onlyfish.karpfen";
-  const KARP_FREI = ["standard-rot.gif","standard-gold.gif"];
-  const KARP_SEITE = 16;
+     104 Unikate, geladen aus assets/karpfen-galerie.json.
+     Gesperrte Karpfen oeffnen beim Klick ein zufaelliges Video vom Kanal.
+     Erst wenn das Fenster wirklich offen ist, wird der Karpfen frei -
+     ein blockierter Popup schaltet also nichts frei.
+     Freigeschaltete liegen in localStorage (onlyfish.karpfen), getrennt
+     vom Spielstand und vom Prestige-Reset unberuehrt. */
+
+  const KARP_KEY  = "onlyfish.karpfen";
+  const KARP_JSON = "assets/karpfen-galerie.json";
+  const KARP_SEITE = 20;
+
+  /* Abo-Kanal. Beim Klick wird ein Video daraus zufaellig geoeffnet. */
+  const KANAL_ID  = "UCEX4l4_olHl7C846GlroTMA";
+  const KANAL_URL = "https://www.youtube.com/@Alfonsomalmonso";
+  /* Echte Videos des Kanals (aus dem RSS-Feed). Reicht fuer viele Klicks;
+     danach wird zufaellig neu gemischt. */
+  const KANAL_VIDEOS = [
+    "OUyJpj7sH1c", "srftjzFwZzE", "c732RC0UL_Y", "pbE6j1IwIgs",
+    "jfZTly_LzYM", "dKfL-8TgK0I", "bpMbg1xwBTw", "H97pv9N6lRE",
+    "Qs1bA-C5Na4", "QVh_Ual-IkI", "FiPVNj7M2S4", "EXdwfHD5zhY",
+    "grqwyVoG_cU", "mCfTzGExbeU", "PChuXFgpSW8"
+  ];
+
+  let karpAlle = [];        /* aus der JSON geladen */
   let karpGezeigt = KARP_SEITE;
   let karpFilter = "alle";
+  let karpBereit = false;
 
   function karpfenFrei(){
     try{
       const raw = localStorage.getItem(KARP_KEY);
       const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr)
-        ? KARP_FREI.concat(arr.filter(x=>typeof x === "string"))
-        : KARP_FREI.slice();
-    }catch(e){ return KARP_FREI.slice(); }
+      return Array.isArray(arr) ? arr.filter(x=>typeof x === "string") : [];
+    }catch(e){ return []; }
   }
   function karpfenIstFrei(datei){ return karpfenFrei().indexOf(datei) !== -1; }
 
   function karpfenFreischalten(datei){
     if(karpfenIstFrei(datei)) return false;
-    const rest = karpfenFrei().filter(x=>KARP_FREI.indexOf(x) === -1);
+    const rest = karpfenFrei();
     rest.push(datei);
     try{ localStorage.setItem(KARP_KEY, JSON.stringify(rest)); }catch(e){}
-    karpfenMalen();
     return true;
   }
 
@@ -709,14 +500,37 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
     return grid ? [...grid.querySelectorAll(".karp-tile")] : [];
   }
 
-  /** Sichtbarkeit nach Filter + "mehr laden" setzen. */
+  /* ---------- Video oeffnen ---------- */
+  function zufallsVideo(){
+    if(!KANAL_VIDEOS.length) return null;
+    const id = KANAL_VIDEOS[Math.floor(Math.random() * KANAL_VIDEOS.length)];
+    /* autoplay=1 + mute, sonst blocken manche Browser das Starten */
+    return "https://www.youtube.com/watch?v=" + id + "&list=UULF" + KANAL_ID.slice(2) + "&autoplay=1";
+  }
+
+  /**
+   * Oeffnet das Video und meldet, ob es wirklich aufging.
+   * window.open liefert null, wenn der Popup-Blocker zuschlaegt - dann
+   * darf der Karpfen NICHT frei werden.
+   */
+  function videoOeffnen(){
+    const url = zufallsVideo() || KANAL_URL;
+    let win = null;
+    try{
+      win = window.open(url, "_blank", "noopener,noreferrer");
+    }catch(e){ win = null; }
+    if(!win) return { ok:false };
+    return { ok:true, win:win };
+  }
+
+  /* ---------- Darstellung ---------- */
   function karpfenMalen(){
     const alle = karpfenKacheln();
     const passend = alle.filter(t => karpFilter === "alle" || t.getAttribute("data-art") === karpFilter);
 
     alle.forEach(t=>{
-      const drin = passend.indexOf(t) !== -1;
-      const pos  = passend.indexOf(t);
+      const pos = passend.indexOf(t);
+      const drin = pos !== -1;
       t.classList.toggle("filtered", !drin);
       t.classList.toggle("versteckt", drin && pos >= karpGezeigt);
       t.classList.toggle("locked", !karpfenIstFrei(t.getAttribute("data-karp")));
@@ -729,13 +543,12 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
     }
     const mehr = document.getElementById("karpMore");
     if(mehr) mehr.classList.toggle("hidden", passend.length <= karpGezeigt);
-    const leer = document.getElementById("karpEmpty");
-    if(leer) leer.classList.toggle("hidden", passend.length !== 0);
   }
 
   function karpfenMehr(){
     karpGezeigt += KARP_SEITE;
     karpfenMalen();
+    karpfenBilderLaden();
   }
 
   function karpfenBildLaden(tile){
@@ -743,36 +556,151 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
     if(!img) return;
     img.src = img.getAttribute("data-src");
     img.removeAttribute("data-src");
+    tile.classList.add("geladen");
   }
 
+  function karpfenBilderLaden(){
+    karpfenKacheln().forEach(t=>{
+      if(!t.classList.contains("filtered") && !t.classList.contains("versteckt")) karpfenBildLaden(t);
+    });
+  }
+
+  /* Kacheln aus der JSON bauen - die Seite muss keine 104 Bloecke mitschleppen */
+  function karpfenBauen(liste){
+    const grid = document.getElementById("karpGrid");
+    if(!grid) return;
+    grid.innerHTML = "";
+    const stueck = document.createDocumentFragment();
+    liste.forEach(x=>{
+      const b = document.createElement("button");
+      b.className = "karp-tile";
+      b.type = "button";
+      b.setAttribute("data-karp", x.datei);
+      b.setAttribute("data-name", x.name);
+      b.setAttribute("data-art", x.kat);
+      b.setAttribute("aria-label", x.name);
+      b.title = x.name;
+
+      const img = document.createElement("img");
+      img.setAttribute("data-src", "assets/karpfen/" + x.datei);
+      img.alt = x.name;
+      img.width = 72; img.height = 72;
+      img.loading = "lazy";
+      img.decoding = "async";
+      if(x.frames > 1) img.setAttribute("data-anim", "1");
+      b.appendChild(img);
+
+      const lock = document.createElement("span");
+      lock.className = "karp-lock";
+      lock.setAttribute("aria-hidden", "true");
+      lock.textContent = "🔒";
+      b.appendChild(lock);
+
+      /* Kleine Marke fuer Animationen */
+      if(x.frames > 1){
+        const badge = document.createElement("span");
+        badge.className = "karp-badge";
+        badge.textContent = "▶";
+        b.appendChild(badge);
+      }
+      stueck.appendChild(b);
+    });
+    grid.appendChild(stueck);
+    karpBereit = true;
+    karpfenMalen();
+  }
+
+  function karpfenLaden(){
+    const grid = document.getElementById("karpGrid");
+    if(!grid) return;
+    fetch(KARP_JSON)
+      .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)))
+      .then(liste => {
+        if(!Array.isArray(liste) || !liste.length) throw new Error("leer");
+        karpAlle = liste;
+        karpfenBauen(liste);
+        karpfenBilderLaden();
+      })
+      .catch(()=>{
+        /* Ohne JSON keine Galerie - lieber ehrlich leer als kaputt. */
+        grid.innerHTML = '<p class="karp-fehler">Sammlung konnte nicht geladen werden.</p>';
+      });
+  }
+
+  /* ---------- Klick auf eine Kachel ---------- */
   function karpfenOeffnen(tile){
     const datei = tile.getAttribute("data-karp");
-    if(!karpfenIstFrei(datei)){
-      const alle = karpfenKacheln().length;
-      const rest = alle - karpfenFrei().length;
-      MODALS.karpfenGesperrt = {emoji:"🔒", title:"Noch gesperrt", hideTwitch:true,
-        text:"Dieser Karpfen will erst verdient werden.<br>Es fehlen noch <strong>" + rest +
-             "</strong> Stueck. Schau im Stream vorbei und tipp <strong>!onlyfish</strong> – oder klick unten auf „Alle freischalten“."};
-      openModal("karpfenGesperrt");
+    const name  = tile.getAttribute("data-name") || "Magikarp";
+    if(!/^[a-z0-9._-]+\.(gif|png|webp)$/i.test(datei)) return;
+
+    if(karpfenIstFrei(datei)){
+      /* frei: gross zeigen, inkl. Link zum Kanal */
+      const istGross = !/^pixel-/.test(datei);
+      MODALS.karpfen = {hideTwitch:true, title:name,
+        html:
+          '<span class="karp-big' + (istGross ? " big" : "") + '">' +
+            '<img src="assets/karpfen/' + datei + '" alt="' + name.replace(/"/g,"") + '" />' +
+            '<span class="karp-name"></span>' +
+            '<span class="karp-sub"></span>' +
+          '</span>' +
+          '<button class="btn btn-primary karp-waehlen" type="button" data-waehlen="' + datei + '">Als Profilbild setzen</button>' +
+          '<p class="karp-modal-hint">Gefunden in deiner Sammlung. ' +
+            '<a href="' + KANAL_URL + '" target="_blank" rel="noopener noreferrer">Mehr vom Kanal ↗</a></p>'};
+      openModal("karpfen");
+      const nm = document.querySelector("#modalEmoji .karp-name");
+      const sb = document.querySelector("#modalEmoji .karp-sub");
+      if(nm) nm.textContent = name;
+      if(sb) sb.textContent = datei;
       return;
     }
-    /* Nur Dateinamen aus der eigenen Galerie zulassen -- nie roh ins innerHTML. */
-    if(!/^[a-z0-9._-]+\.(gif|png)$/i.test(datei)) return;
-    const istPng = /\.png$/i.test(datei);
-    const name = tile.getAttribute("data-name") || "Magikarp";
-    MODALS.karpfen = {hideTwitch:true, title:name,
-      html:
-        '<span class="karp-big' + (istPng ? " big" : "") + '">' +
-          '<img src="assets/karpfen/' + datei + '" alt="' + name + '" />' +
-          '<span class="karp-name"></span>' +
-          '<span class="karp-sub"></span>' +
-        '</span>'};
-    openModal("karpfen");
-    const nm = document.querySelector("#modalEmoji .karp-name");
-    const sb = document.querySelector("#modalEmoji .karp-sub");
-    if(nm) nm.textContent = name;
-    if(sb) sb.textContent = datei;
+
+    /* gesperrt: Video oeffnen und DANACH freischalten */
+    const res = videoOeffnen();
+    if(!res.ok){
+      MODALS.karpfenPopup = {emoji:"🚫", title:"Popup blockiert", hideTwitch:true,
+        text:"Dein Browser hat das Video-Fenster blockiert.<br>" +
+             "Erlaub Popups fuer diese Seite und klick noch mal auf den Karpfen – " +
+             "oder <a href=\"" + KANAL_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">oeffne den Kanal direkt</a>."};
+      openModal("karpfenPopup");
+      return;
+    }
+
+    /* Frei wird er erst, wenn das Fenster wirklich offen ist (oben geprueft). */
+    if(karpfenFreischalten(datei)){
+      tile.classList.remove("locked");
+      karpfenMalen();
+      showToast("🔓 " + name + " freigeschaltet!");
+    }
   }
+
+  /* ---------- Profilbild waehlen ---------- */
+  const KARP_AVATAR = "onlyfish.karpfen.avatar";
+
+  function avatarSetzen(datei){
+    const img = document.getElementById("profilAvatar");
+    if(!img || !/^[a-z0-9._-]+\.(gif|png|webp)$/i.test(datei)) return;
+    img.src = "assets/karpfen/" + datei;
+    img.removeAttribute("onerror");
+    try{ localStorage.setItem(KARP_AVATAR, datei); }catch(e){}
+    showToast("🐟 Profilbild gesetzt!");
+  }
+
+  function avatarLaden(){
+    let datei = null;
+    try{ datei = localStorage.getItem(KARP_AVATAR); }catch(e){}
+    if(!datei) return;
+    /* Nur setzen, wenn der Karpfen noch freigeschaltet ist. */
+    if(!karpfenIstFrei(datei)) return;
+    const img = document.getElementById("profilAvatar");
+    if(img){ img.src = "assets/karpfen/" + datei; img.removeAttribute("onerror"); }
+  }
+
+  document.addEventListener("click", e=>{
+    const btn = e.target.closest("[data-waehlen]");
+    if(!btn) return;
+    avatarSetzen(btn.getAttribute("data-waehlen"));
+    closeModal();
+  });
 
   function unlockAllKarpfen(){
     const alle = karpfenKacheln().map(t=>t.getAttribute("data-karp"));
@@ -786,14 +714,16 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
   (function initKarpfen(){
     const grid = document.getElementById("karpGrid");
     if(!grid) return;
-    karpfenMalen();
+    karpfenLaden();
 
     grid.addEventListener("click", e=>{
       const tile = e.target.closest(".karp-tile");
       if(!tile) return;
-      karpfenBildLaden(tile);
       karpfenOeffnen(tile);
     });
+
+    const mehr = document.getElementById("karpMore");
+    if(mehr) mehr.addEventListener("click", karpfenMehr);
 
     const filterBox = document.getElementById("karpFilter");
     if(filterBox){
@@ -804,22 +734,22 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
         karpGezeigt = KARP_SEITE;
         filterBox.querySelectorAll(".karp-fbtn").forEach(b=>b.classList.toggle("active", b === btn));
         karpfenMalen();
-        /* beim Filtern die Bilder des Filters nachladen */
-        karpfenKacheln().forEach(t=>{
-          if(!t.classList.contains("filtered")) karpfenBildLaden(t);
-        });
+        karpfenBilderLaden();
       });
     }
 
-    const laden = ()=>karpfenKacheln().forEach(karpfenBildLaden);
+    /* Erst laden, wenn die Galerie in Sicht kommt - 104 Bilder kosten sonst
+       beim Seitenaufbau unnoetig Daten. */
     if("IntersectionObserver" in window){
       const io = new IntersectionObserver(entries=>{
-        entries.forEach(en=>{ if(en.isIntersecting){ laden(); io.disconnect(); } });
-      }, {rootMargin:"200px"});
+        entries.forEach(en=>{ if(en.isIntersecting){ karpfenBilderLaden(); } });
+      }, {rootMargin:"300px"});
       io.observe(grid);
     } else {
-      laden();
+      karpfenBilderLaden();
     }
+
+    avatarLaden();
   })();
 
   /* ---------- TOAST ---------- */

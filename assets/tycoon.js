@@ -74,29 +74,29 @@
   /* Gebaeude kosten Basis * 1,15^Stueck. cps = Blubber pro Sekunde.
      Jedes Gebaeude hat einen Sprite aus assets/karpfen/. */
   var BUILDINGS = [
-    { id: "laich",  sprite: "mini-rot.gif",        name: "Laich-Grube",     base: 15,     cps: 0.1,
+    { id: "laich",  sprite: "pixel-orange-102.gif",        name: "Laich-Grube",     base: 15,     cps: 0.1,
       desc: "Ein winziger Karpfen wedelt. +0,1/s" },
-    { id: "algen",  sprite: "mini-glubsch.gif",    name: "Algen-Farm",      base: 120,    cps: 1,
+    { id: "algen",  sprite: "pixel-orange-104.gif",    name: "Algen-Farm",      base: 120,    cps: 1,
       desc: "Grüne Sole, grünes Geld. +1/s" },
-    { id: "teich",  sprite: "mini-gelb.gif",       name: "Schaum-Teich",    base: 1300,   cps: 8,
+    { id: "teich",  sprite: "pixel-orange-103.gif",       name: "Schaum-Teich",    base: 1300,   cps: 8,
       desc: "Sprudelt vor sich hin. +8/s" },
-    { id: "rudel",  sprite: "pixel-gelb.gif",      name: "Fisch-Rudel",     base: 14000,  cps: 47,
+    { id: "rudel",  sprite: "pixel-orange-081.gif",      name: "Fisch-Rudel",     base: 14000,  cps: 47,
       desc: "Schwarmarbeit lohnt sich. +47/s" },
-    { id: "glas",   sprite: "pixel-grau.gif",      name: "Glas-Aquarium",   base: 150000, cps: 260,
+    { id: "glas",   sprite: "pixel-grau-063.gif",      name: "Glas-Aquarium",   base: 150000, cps: 260,
       desc: "Schau-Fisch mit Publikum. +260/s" },
-    { id: "riff",   sprite: "pixel-schimmer.gif",  name: "Korallen-Riff",   base: 1.6e6,  cps: 1400,
+    { id: "riff",   sprite: "anim-gold-032.gif",  name: "Korallen-Riff",   base: 1.6e6,  cps: 1400,
       desc: "Hart, bunt, profitabel. +1,4K/s" },
-    { id: "tief",   sprite: "pixel-rot-3.gif",     name: "Tiefsee-Anlage",  base: 1.6e7,  cps: 7800,
+    { id: "tief",   sprite: "pixel-orange-068.gif",     name: "Tiefsee-Anlage",  base: 1.6e7,  cps: 7800,
       desc: "Druckfest und rentabel. +7,8K/s" },
-    { id: "legende",sprite: "sitz-gross.gif",      name: "Gyarados-Legende",base: 1.6e8,  cps: 44000,
+    { id: "legende",sprite: "pixel-rot-060.gif",      name: "Gyarados-Legende",base: 1.6e8,  cps: 44000,
       desc: "Ein Mythos arbeitet für dich. +44K/s" },
-    { id: "ozean",  sprite: "pixel-gold-2.gif",    name: "Welt-Ozean",      base: 1.6e9,  cps: 260000,
+    { id: "ozean",  sprite: "pixel-orange-068.gif",    name: "Welt-Ozean",      base: 1.6e9,  cps: 260000,
       desc: "Sieben Meere, ein Besitzer. +260K/s" },
-    { id: "orbit",  sprite: "pixel-gold.gif",      name: "Kosmos-Teich",    base: 1.6e10, cps: 1.6e6,
+    { id: "orbit",  sprite: "pixel-orange-099.gif",      name: "Kosmos-Teich",    base: 1.6e10, cps: 1.6e6,
       desc: "Fische im Orbit. Absurd. +1,6Mio/s" },
-    { id: "zeit",   sprite: "pixel-gold-3.gif",    name: "Zeit-Schleife",   base: 1.6e11, cps: 1e7,
+    { id: "zeit",   sprite: "pixel-gold-067.gif",    name: "Zeit-Schleife",   base: 1.6e11, cps: 1e7,
       desc: "Derselbe Fisch, immer wieder. +10Mio/s" },
-    { id: "goett",  sprite: "sitz-gold.gif",       name: "Götter-Teich",    base: 1.6e12, cps: 6.5e7,
+    { id: "goett",  sprite: "pixel-gold-070.gif",       name: "Götter-Teich",    base: 1.6e12, cps: 6.5e7,
       desc: "Die Karpfen sind jetzt Götter. +65Mio/s" }
   ];
   var BUILDING_BY_ID = {};
@@ -618,16 +618,16 @@
   /* ---- Sprite-Wahl ---- */
   var SKINS = [
     { id: "",              label: "Automatik",   sprite: null },
-    { id: "mini-rot",      label: "Mini",        sprite: "mini-rot.gif" },
-    { id: "mini-glubsch",  label: "Glubsch",     sprite: "mini-glubsch.gif" },
-    { id: "standard-rot",  label: "Standard",    sprite: "standard-rot.gif" },
-    { id: "standard-gold", label: "Shiny",       sprite: "standard-gold.gif" },
-    { id: "quick-rot",     label: "Zappel",      sprite: "quick-rot.gif" },
-    { id: "wackel-gold",   label: "Wackel",      sprite: "wackel-gold.gif" },
-    { id: "spring-rot",    label: "Springer",    sprite: "spring-rot.gif" },
-    { id: "froh-gold",     label: "Glück",       sprite: "froh-gold.gif" },
-    { id: "pixel-gold",    label: "Pixel Shiny", sprite: "pixel-gold.gif" },
-    { id: "render-3d-rot", label: "3D",          sprite: "render-3d-rot.gif" }
+    { id: "mini-rot",      label: "Mini",        sprite: "pixel-orange-102.gif" },
+    { id: "mini-glubsch",  label: "Glubsch",     sprite: "pixel-orange-104.gif" },
+    { id: "standard-rot",  label: "Standard",    sprite: "anim-orange-029.gif" },
+    { id: "standard-gold", label: "Shiny",       sprite: "anim-gold-030.gif" },
+    { id: "quick-rot",     label: "Zappel",      sprite: "anim-rot-033.gif" },
+    { id: "wackel-gold",   label: "Wackel",      sprite: "anim-gold-026.gif" },
+    { id: "spring-rot",    label: "Springer",    sprite: "anim-rot-004.gif" },
+    { id: "froh-gold",     label: "Glück",       sprite: "anim-rot-002.gif" },
+    { id: "pixel-gold",    label: "Pixel Shiny", sprite: "pixel-orange-099.gif" },
+    { id: "render-3d-rot", label: "3D",          sprite: "anim-rot-019.webp" }
   ];
   var SKIN_BY_ID = {};
   SKINS.forEach(function (s) { SKIN_BY_ID[s.id] = s; });
@@ -637,11 +637,11 @@
     if (state.relics.r_mega) return { src: "assets/mega-gyarados-avatar.jpg", big: true, alt: "Mega Gyarados" };
     if (state.evolved) return { src: "assets/gyarados-avatar.jpg", big: true, alt: "Gyarados" };
     var t = state.allTime;
-    if (t >= 1e9) return { src: "assets/karpfen/render-3d-rot.gif", alt: "Magikarp", big: false };
-    if (t >= 1e7) return { src: "assets/karpfen/standard-gold.gif", alt: "Shiny Magikarp", big: false };
-    if (t >= 1e5) return { src: "assets/karpfen/standard-rot.gif", alt: "Magikarp", big: false };
-    if (t >= 1e3) return { src: "assets/karpfen/quick-rot.gif", alt: "Zappel-Karpfen", big: false };
-    return { src: "assets/karpfen/mini-rot.gif", alt: "Baby-Karpfen", big: false };
+    if (t >= 1e9) return { src: "assets/karpfen/anim-rot-019.webp", alt: "Magikarp", big: false };
+    if (t >= 1e7) return { src: "assets/karpfen/anim-gold-030.gif", alt: "Shiny Magikarp", big: false };
+    if (t >= 1e5) return { src: "assets/karpfen/anim-orange-029.gif", alt: "Magikarp", big: false };
+    if (t >= 1e3) return { src: "assets/karpfen/anim-rot-033.gif", alt: "Zappel-Karpfen", big: false };
+    return { src: "assets/karpfen/pixel-orange-102.gif", alt: "Baby-Karpfen", big: false };
   }
 
   function currentSprite() {

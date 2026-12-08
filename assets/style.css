@@ -667,6 +667,21 @@ html[data-theme="dark"] .post-tag{background:var(--post-tag-bg);color:var(--post
 
 /* Filter und Seitenweise-Anzeige */
 .karp-tile.filtered,.karp-tile.versteckt{display:none}
+/* Ladezustand: erst laden, wenn die Kachel in Sicht kommt */
+.karp-tile img{opacity:0;transition:opacity .18s}
+.karp-tile.geladen img{opacity:1}
+.karp-tile.locked img{opacity:1}
+/* Marke fuer Animationen */
+.karp-badge{
+  position:absolute;top:3px;right:4px;
+  font-size:.52rem;line-height:1;font-weight:900;
+  background:var(--primary);color:#fff;
+  border-radius:999px;padding:2px 4px;pointer-events:none;
+}
+.karp-tile.locked .karp-badge{background:var(--muted)}
+.karp-fehler{grid-column:1/-1;font-size:.78rem;color:var(--muted);text-align:center;padding:16px 0}
+.karp-modal-hint{font-size:.74rem;color:var(--muted);text-align:center;margin:10px 0 0}
+.karp-modal-hint a{color:var(--primary);font-weight:800}
 
 .karp-filter{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:9px}
 .karp-fbtn{
@@ -698,6 +713,7 @@ html[data-theme="dark"] .post-tag{background:var(--post-tag-bg);color:var(--post
 html[data-theme="dark"] .karp-tile{background:var(--surface-3)}
 html[data-theme="dark"] .karp-fbtn{background:var(--surface-3)}
 html[data-theme="dark"] .karp-big img{background:var(--surface-3)}
+html[data-theme="dark"] .karp-badge{background:var(--primary)}
 
 /* ==========================================================
    TYCOON 2 - Bausteine der neuen Spielseite
