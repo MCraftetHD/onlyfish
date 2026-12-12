@@ -168,22 +168,39 @@
 
   /* ---------- Relikte (Prestige) ----------
      mode: "add" (+X Prozentpunkte) | "mult" (Faktor) | "flag" (Sonderlogik) */
+  /* 18 Relikte in 7 Stufen. Die Leiter reicht von 2 bis 60.000 Kernen; wer
+     alles will, zahlt 112.070. Das ist bewusst so gestaffelt, dass es nach
+     einem Aufstieg immer ein sinnvolles naechstes Ziel gibt.
+     Stufe 7 ist erst nach vielen Aufstiegen erreichbar - dafuer multipliziert
+     sie die Produktion hart (bis x150 aus x3 * x5 * x10). */
   var RELICS = [
-    { id: "r_start", tier: 1, icon: "\u{1F331}", name: "Samenkorn",        cost: 2,  mode: "add",  value: 25, desc: "+25 % Produktion" },
-    { id: "r_click", tier: 1, icon: "\u{1F590}", name: "Günstige Flossen",  cost: 3,  mode: "flag",            desc: "+50 % Blubber pro Klick" },
-    { id: "r_gold",  tier: 2, icon: "\u{1F7E1}", name: "Goldene Schuppen", cost: 5,  mode: "add",  value: 30, desc: "+30 % Produktion" },
-    { id: "r_evo",   tier: 2, icon: "\u{1F409}", name: "Schnelle Evolution",cost: 6, mode: "flag",            desc: "Gyarados schon bei 1 Mio. statt 4 Mio." },
-    { id: "r_cheap", tier: 3, icon: "\u{1F3F7}", name: "Mengenrabatt",     cost: 9,  mode: "flag",            desc: "Gebäude kosten nur 12 % mehr statt 15 %" },
-    { id: "r_sell",  tier: 3, icon: "\u{1F4B8}", name: "Treuer Händler",   cost: 11, mode: "flag",            desc: "Verkauf bringt 100 % statt 50 %" },
-    { id: "r_crit",  tier: 3, icon: "\u{26A1}",  name: "Blitz-Flossen",    cost: 14, mode: "flag",            desc: "Doppelte Krit-Chance" },
-    { id: "r_off",   tier: 4, icon: "\u{1F319}", name: "Mondlicht",        cost: 18, mode: "flag",            desc: "Offline 100 % statt 50 %" },
-    { id: "r_ms",    tier: 4, icon: "\u{2B50}",  name: "Meilenstein-Prämie",cost: 24, mode: "flag",           desc: "Meilensteine geben doppelt so viel" },
-    { id: "r_syn",   tier: 4, icon: "\u{1F517}", name: "Schwarm-Instinkt", cost: 28, mode: "flag",            desc: "Synergien ab 15 statt 25 Stück" },
-    { id: "r_gyara", tier: 5, icon: "\u{1F409}", name: "Gyarados-Erbe",    cost: 40, mode: "add",  value: 60, desc: "+60 % Produktion" },
-    { id: "r_gold2", tier: 5, icon: "\u{1F31F}", name: "Goldrausch-Ader",  cost: 55, mode: "flag",            desc: "Blubber-Bälle doppelt so oft" },
-    { id: "r_auto",  tier: 5, icon: "\u{1F916}", name: "Auto-Klicker",     cost: 70, mode: "flag",            desc: "3 Klicks pro Sekunde, kostenlos" },
-    { id: "r_mega",  tier: 6, icon: "\u{1F451}", name: "MEGA GYARADOS",    cost: 120, mode: "mult", value: 3, desc: "x3 auf ALLES - und der Fisch wird Mega" }
+    /* ---- Stufe 1: die ersten Schritte ---- */
+    { id: "r_start",  tier: 1, icon: "\u{1F331}", name: "Samenkorn",         cost: 2,     mode: "add",  value: 25,  desc: "+25 % Produktion" },
+    { id: "r_click",  tier: 1, icon: "\u{1F590}", name: "G\u00fcnstige Flossen", cost: 3, mode: "flag",                 desc: "+50 % Blubber pro Klick" },
+    /* ---- Stufe 2: Komfort ---- */
+    { id: "r_gold",   tier: 2, icon: "\u{1F7E1}", name: "Goldene Schuppen",   cost: 8,     mode: "add",  value: 30,  desc: "+30 % Produktion" },
+    { id: "r_evo",    tier: 2, icon: "\u{1F409}", name: "Schnelle Evolution", cost: 12,   mode: "flag",                 desc: "Gyarados schon bei 1 Mio. statt 4 Mio." },
+    /* ---- Stufe 3: Wirtschaft ---- */
+    { id: "r_cheap",  tier: 3, icon: "\u{1F3F7}", name: "Mengenrabatt",      cost: 30,    mode: "flag",                 desc: "Geb\u00e4ude kosten +12 % statt +15 % pro St\u00fcck" },
+    { id: "r_sell",   tier: 3, icon: "\u{1F4B8}", name: "Treuer H\u00e4ndler", cost: 45,  mode: "flag",                 desc: "Verkauf bringt 100 % statt 50 %" },
+    /* ---- Stufe 4: Produktion ---- */
+    { id: "r_crit",   tier: 4, icon: "\u{26A1}",  name: "Blitz-Flossen",     cost: 120,   mode: "flag",                 desc: "Doppelte Krit-Chance" },
+    { id: "r_off",    tier: 4, icon: "\u{1F319}", name: "Mondlicht",         cost: 180,   mode: "flag",                 desc: "Offline 100 % statt 50 %" },
+    /* ---- Stufe 5: Komfort und Skalierung ---- */
+    { id: "r_ms",     tier: 5, icon: "\u{2B50}",  name: "Meilenstein-Pr\u00e4mie", cost: 420, mode: "flag",            desc: "Meilensteine geben doppelt so viel" },
+    { id: "r_syn",    tier: 5, icon: "\u{1F517}", name: "Schwarm-Instinkt",  cost: 600,   mode: "flag",                 desc: "Synergien ab 15 statt 25 St\u00fcck" },
+    { id: "r_cheap2", tier: 5, icon: "\u{1F6D2}", name: "Gro\u00dfhandel",   cost: 850,   mode: "flag",                 desc: "Geb\u00e4ude kosten nur +10 % (statt +12 %)" },
+    /* ---- Stufe 6: die Grossen ---- */
+    { id: "r_gyara",  tier: 6, icon: "\u{1F409}", name: "Gyarados-Erbe",     cost: 1400,  mode: "add",  value: 60,  desc: "+60 % Produktion" },
+    { id: "r_ball",   tier: 6, icon: "\u{1F31F}", name: "Goldrausch-Ader",   cost: 2200,  mode: "flag",                 desc: "Blubber-B\u00e4lle doppelt so oft" },
+    { id: "r_auto",   tier: 6, icon: "\u{1F916}", name: "Auto-Klicker",      cost: 3200,  mode: "flag",                 desc: "3 Klicks pro Sekunde, kostenlos" },
+    /* ---- Stufe 7: das Endgame ---- */
+    { id: "r_mega",   tier: 7, icon: "\u{1F451}", name: "MEGA GYARADOS",     cost: 6000,  mode: "mult", value: 3,   desc: "\u00d73 auf ALLES - und der Fisch wird Mega" },
+    { id: "r_orb",    tier: 7, icon: "\u{1F52E}", name: "Orb des Aufstiegs", cost: 12000, mode: "add",  value: 150, desc: "+150 % Produktion" },
+    { id: "r_time",   tier: 7, icon: "\u{1F48E}", name: "Zeitkristall",      cost: 25000, mode: "mult", value: 5,   desc: "\u00d75 auf ALLES" },
+    { id: "r_eternal",tier: 7, icon: "\u{267E}",  name: "Ewiger Teich",      cost: 60000, mode: "mult", value: 10,  desc: "\u00d710 auf ALLES" }
   ];
+
   var RELIC_BY_ID = {};
   RELICS.forEach(function (u) { RELIC_BY_ID[u.id] = u; });
 
@@ -335,7 +352,13 @@
   function hasUpgrade(id) { return !!state.upgrades[id]; }
   function hasFlag(id) { return !!state.flags[id]; }
 
-  function costRate() { return hasFlag("r_cheap") ? 1.12 : 1.15; }
+  /* Preissteigerung pro Stueck. Zwei Relikte senken sie gestaffelt:
+     Mengenrabatt auf 12 %, Grosshandel auf 10 %. */
+  function costRate() {
+    if (hasFlag("r_cheap2")) return 1.10;
+    if (hasFlag("r_cheap")) return 1.12;
+    return 1.15;
+  }
 
   function buildingCost(b, owned) {
     return Math.ceil(b.base * Math.pow(costRate(), owned || 0));
@@ -1131,14 +1154,27 @@
   }
 
 
-  /* Relikte ebenfalls: einmal bauen, danach nur Zustaende setzen. */
+  /* Relikte werden einmal gebaut und danach nur aktualisiert.
+     Mit 18 Stueck in 7 Stufen braucht die Liste Zwischenueberschriften,
+     sonst ist es eine undurchsichtige Wand. */
   var relicCache = null;
+  var relicStufen = null;
+
+  var STUFEN_NAME = {
+    1: "Stufe 1 \u00b7 Der Anfang",
+    2: "Stufe 2 \u00b7 Erste Komfortzonen",
+    3: "Stufe 3 \u00b7 Wirtschaft",
+    4: "Stufe 4 \u00b7 Produktion",
+    5: "Stufe 5 \u00b7 Skalierung",
+    6: "Stufe 6 \u00b7 Die Gro\u00dfen",
+    7: "Stufe 7 \u00b7 Das Endgame"
+  };
 
   function relicRowBauen(u) {
     var row = document.createElement("button");
     row.type = "button";
     row.className = "ty-relic";
-    row.title = u.name + " - " + u.desc;
+    row.title = u.name + " - " + u.desc + " (" + u.cost.toLocaleString("de-DE") + " Kerne)";
 
     var ic = document.createElement("span");
     ic.className = "ty-relic-ic";
@@ -1167,17 +1203,29 @@
     var box = $("tyPrestige");
     if (!box) return;
 
-    if (!relicCache || box.childElementCount !== RELICS.length) {
+    /* Aufbau: pro Stufe eine Ueberschrift, dann die Relikte.
+       Neu gebaut wird nur, wenn er noch fehlt. */
+    if (!relicCache || !relicStufen || box.childElementCount !== relicStufen) {
       box.innerHTML = "";
-      relicCache = RELICS.map(function (u) {
+      relicCache = {};
+      var letzteStufe = 0;
+      RELICS.forEach(function (u) {
+        if (u.tier !== letzteStufe) {
+          var h = document.createElement("div");
+          h.className = "ty-relic-tier";
+          h.textContent = STUFEN_NAME[u.tier] || ("Stufe " + u.tier);
+          box.appendChild(h);
+          letzteStufe = u.tier;
+        }
         var r = relicRowBauen(u);
         box.appendChild(r.row);
-        return r;
+        relicCache[u.id] = r;
       });
+      relicStufen = box.childElementCount;
     }
 
-    RELICS.forEach(function (u, i) {
-      var r = relicCache[i];
+    RELICS.forEach(function (u) {
+      var r = relicCache[u.id];
       if (!r) return;
       var owned = !!state.relics[u.id];
       var can = !owned && state.cores >= u.cost;
@@ -1186,19 +1234,50 @@
         r.row.className = "ty-relic" + (owned ? " got" : can ? "" : " locked");
         r.row.disabled = owned || !can;
         r.ic.textContent = owned ? "\u2714" : u.icon;
-        r.price.textContent = owned ? "gekauft" : u.cost + " \u{1F48E}";
+        r.price.textContent = owned ? "gekauft" : u.cost.toLocaleString("de-DE") + " \u{1F48E}";
         r.zustand = zustand;
       }
     });
 
+    /* Fortschritt und naechstes Ziel */
+    var anzahl = RELICS.filter(function (u) { return state.relics[u.id]; }).length;
+    var cntEl = $("tyRelicCount");
+    if (cntEl) {
+      var ct = anzahl + " / " + RELICS.length + " Relikte";
+      if (cntEl.textContent !== ct) cntEl.textContent = ct;
+    }
+    var nextEl = $("tyNextRelic");
+    if (nextEl) {
+      var kaufbar = RELICS.filter(function (u) { return !state.relics[u.id]; })
+        .sort(function (a, b) { return a.cost - b.cost; });
+      var nt;
+      if (!kaufbar.length) {
+        nt = "Alle Relikte gekauft \u00b7 mehr gibt es nicht";
+      } else {
+        var naechstes = kaufbar[0];
+        var fehlt = naechstes.cost - state.cores;
+        nt = fehlt <= 0
+          ? "\u{1F381} " + naechstes.name + " ist kaufbar"
+          : "N\u00e4chstes: " + naechstes.name + " \u00b7 noch " +
+            fehlt.toLocaleString("de-DE") + " Kerne";
+      }
+      if (nextEl.textContent !== nt) nextEl.textContent = nt;
+    }
+
     var note = $("tyMegaNote");
     if (note) {
-      var txt = state.relics.r_mega
-        ? "\u{1F451} Mega Gyarados ist erwacht. x3 auf alles."
-        : "Ziel: MEGA GYARADOS (" + RELIC_BY_ID.r_mega.cost + " Kerne) \u00b7 x3 auf alles";
+      var txt;
+      if (state.relics.r_eternal) {
+        txt = "\u{267E} Ewiger Teich. Mehr Relikte gibt es nicht - du bist fertig.";
+      } else if (state.relics.r_mega) {
+        txt = "\u{1F451} Mega Gyarados erwacht \u00b7 n\u00e4chstes Ziel: Orb des Aufstiegs";
+      } else {
+        txt = "Ziel: MEGA GYARADOS (" + RELIC_BY_ID.r_mega.cost.toLocaleString("de-DE") + " Kerne) \u00b7 x3 auf alles";
+      }
       if (note.textContent !== txt) note.textContent = txt;
     }
   }
+
 
 
   function rebuildFlags() {
