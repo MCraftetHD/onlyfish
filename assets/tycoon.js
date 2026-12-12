@@ -776,9 +776,20 @@
      Mauszeiger (zweiter Klick ging verloren) und Hover/Fokus flackerten. */
   var rowCache = null;
 
+  /* Ein Klick kauft sofort. Kein Warten auf einen moeglichen Doppelklick:
+     eine Verzoegerung wuerde bei schnellem Klicken Kaeufe verschlucken.
+     MAX ist ueber den Kaufen-Knopf erreichbar (1 -> 10 -> 100 -> MAX). */
+
+
+
+  /* Eine Gebaeudezeile ist als Ganzes kaufbar: Bild, Name, Preis - alles.
+     Frueher war nur der kleine Preis-Knopf klickbar, was auf dem Handy
+     kaum zu treffen war. Der Verkaufen-Knopf bleibt eine eigene Flaeche. */
   function buildingRowBauen(b) {
-    var row = document.createElement("div");
+    var row = document.createElement("button");
+    row.type = "button";
     row.className = "ty-row";
+    /* Kein natives button-Verhalten (Formular, Doppelklick-Textauswahl). */
 
     var pic = document.createElement("span");
     pic.className = "ty-row-pic";
@@ -800,18 +811,17 @@
     var count = document.createElement("b");
     count.className = "ty-row-count";
 
-    var buy = document.createElement("button");
-    buy.type = "button";
+    /* Der Preis ist nur noch Anzeige - gekauft wird ueber die ganze Zeile. */
+    var buy = document.createElement("span");
     buy.className = "ty-buy";
-    /* Wichtig: hier nur die ID, der Ladenzustand wird beim Klick gelesen.
-       Sonst wuerde die Zeile den beim Bau gueltigen Wert einfrieren. */
-    buy.addEventListener("click", function () { buyBuilding(b.id, shopping); });
+    buy.setAttribute("aria-hidden", "true");
 
     var sell = document.createElement("button");
     sell.type = "button";
     sell.className = "ty-sell";
     sell.textContent = "\u2212";
     sell.addEventListener("click", function (e) {
+      /* Nicht bis zur Zeile durchreichen - sonst wuerde mitverkauft. */
       e.stopPropagation();
       sellBuilding(b.id, 1);
     });
@@ -821,10 +831,14 @@
     row.appendChild(count);
     row.appendChild(buy);
     row.appendChild(sell);
-    row.addEventListener("dblclick", function () { buyBuilding(b.id, "max"); });
+
+    row.addEventListener("click", function () { buyBuilding(b.id, shopping); });
+
+
 
     return { row: row, sub: sub, count: count, buy: buy, sell: sell, dim: false, off: null };
   }
+
 
   function renderBuildings() {
     var box = $("tyBuildings");
@@ -857,16 +871,21 @@
         r.dim = dim;
       }
 
+      /* Der "nicht bezahlbar"-Zustand sitzt jetzt auf der ganzen Zeile,
+         weil die Zeile auch die Kaufflaeche ist. Die Zeile bleibt trotzdem
+         klickbar: sonst gaebe es keine Rueckmeldung, warum nichts passiert -
+         buyBuilding zeigt in dem Fall an, wie viel fehlt. */
       var offZustand = !can;
       if (r.off !== offZustand) {
         r.buy.classList.toggle("off", offZustand);
-        r.buy.disabled = offZustand;
+        r.row.classList.toggle("nope", offZustand);
         r.off = offZustand;
       }
 
       var preis = fmt(cost);
       if (r.buy.textContent !== preis) r.buy.textContent = preis;
-      r.buy.title = b.name + " kaufen (" + multi + ")";
+      r.buy.title = "";
+      r.row.title = b.name + " kaufen (" + multi + ")";
 
       var anzahl = owned > 0 ? String(owned) : "";
       if (r.count.textContent !== anzahl) r.count.textContent = anzahl;

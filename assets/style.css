@@ -761,14 +761,23 @@ html[data-theme="dark"] .karp-badge{background:var(--primary)}
 .ty-list,.ty-buildings{-webkit-user-select:none;user-select:none}
 
 /* ---- Gebaeude-Zeile ---- */
+/* Die ganze Zeile ist der Kaufknopf. Deshalb sieht sie auch so aus:
+   Zeiger, Druck-Rueckmeldung, Fokusrahmen - und eine Trefferflaeche von
+   mindestens 48 px Hoehe, damit man sie auf dem Handy trifft. */
 .ty-row{
   display:flex;align-items:center;gap:9px;width:100%;
   border:1.5px solid var(--border);background:var(--surface);border-radius:11px;
-  padding:6px 8px;margin-bottom:6px;transition:.13s;
+  padding:6px 8px;margin-bottom:6px;min-height:52px;
+  cursor:pointer;text-align:left;font-family:inherit;color:inherit;
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color .12s,border-color .12s;
 }
 .ty-row.dim{opacity:.55}
-/* Frueher faerbte :hover die ganze Zeile ein. Zusammen mit dem Neuaufbau
-   bei jedem Tick hat das geflackert - jetzt reagiert nur noch der Knopf. */
+.ty-row:hover{border-color:var(--primary)}
+/* Nicht bezahlbar: kein grelles Rot, nur ein leiser Hinweis. */
+.ty-row.nope .ty-buy{opacity:.55}
+.ty-row:active{background:var(--primary-light);border-color:var(--primary)}
+.ty-row:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .ty-row-pic{
   flex-shrink:0;width:42px;height:42px;border-radius:9px;background:var(--surface-2);
   display:flex;align-items:center;justify-content:center;overflow:hidden;
@@ -782,24 +791,23 @@ html[data-theme="dark"] .karp-badge{background:var(--primary)}
   color:#fff;background:#94a3b8;border-radius:999px;padding:1px 6px;
 }
 .ty-row-count:empty{display:none}
+/* Preis-Anzeige in der Zeile. Sieht aus wie ein Knopf, ist aber keiner -
+   geklickt wird die ganze Zeile. */
 .ty-buy{
   flex-shrink:0;border:1.5px solid var(--note-border);background:var(--note);
   border-radius:8px;padding:6px 9px;font-size:.72rem;font-weight:900;font-family:inherit;
-  color:var(--gold-text);cursor:pointer;min-width:74px;
-  /* Nur Farbe animieren, keine Bewegung - sonst springt der Knopf unter
-     dem Mauszeiger und der naechste Klick geht daneben. */
-  transition:background-color .12s,border-color .12s,color .12s;
-  -webkit-tap-highlight-color:transparent;
+  color:var(--gold-text);min-width:74px;text-align:center;
+  pointer-events:none;
 }
-.ty-buy:hover:not(.off){border-color:var(--gold)}
-.ty-buy:active:not(.off){background:var(--gold);border-color:var(--gold);color:#fff}
-.ty-buy.off{opacity:.5;cursor:not-allowed;border-color:var(--border);background:var(--surface-2);color:var(--muted)}
+.ty-buy.off{border-color:var(--border);background:var(--surface-2);color:var(--muted)}
 .ty-sell{
   flex-shrink:0;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--border);
   background:var(--surface);cursor:pointer;font-size:.85rem;line-height:1;padding:0;
   font-family:inherit;color:var(--muted);
   transition:background-color .12s,border-color .12s,color .12s;
   -webkit-tap-highlight-color:transparent;
+  /* Eigene Flaeche in der Zeile - soll nicht wie ein Teil davon wirken. */
+  position:relative;z-index:1;
 }
 .ty-sell:hover{border-color:var(--danger,#e11d48);background:var(--danger-bg,#fff1f2);color:#e11d48}
 .ty-sell:active{background:var(--danger,#e11d48);color:#fff}
