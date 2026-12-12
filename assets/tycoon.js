@@ -202,6 +202,9 @@
   ];
 
   var RELIC_BY_ID = {};
+  /* Umbenannte Relikte: alter Schluessel -> neuer Schluessel. Wird beim
+     Laden angewendet, damit alte Spielstaende nichts verlieren. */
+  var RELIC_ALT_ID = { r_gold2: "r_ball" };
   RELICS.forEach(function (u) { RELIC_BY_ID[u.id] = u; });
 
   /* ============================================================
@@ -577,7 +580,9 @@
   function scheduleBall() {
     var base = 100 + Math.random() * 80;
     if (state.seasonActive && SEASONS[state.seasonIdx].id === "herbst") base *= 0.6;
-    if (hasFlag("r_gold2")) base *= 0.5;
+    /* Die Goldrausch-Ader hiess einmal r_gold2. Der alte Name stand hier
+       noch, das Relikt selbst heisst r_ball - die Wirkung lief ins Leere. */
+    if (hasFlag("r_ball")) base *= 0.5;
     ball.spawnAt = Date.now() + base * 1000;
   }
 
@@ -1495,6 +1500,10 @@
         var id = k;
         /* v4 hiess die Knoten p_..., v5 heisst sie r_... */
         if (id.indexOf("p_") === 0) id = "r_" + id.slice(2);
+        /* Einzelne Knoten wurden spaeter umbenannt. Ohne diese Zuordnung
+           verliert ein bestehender Spielstand das Relikt, obwohl er es
+           bezahlt hat: die Goldrausch-Ader hiess r_gold2 und heisst r_ball. */
+        if (RELIC_ALT_ID[id]) id = RELIC_ALT_ID[id];
         if (Object.prototype.hasOwnProperty.call(RELIC_BY_ID, id) && relicSrc[k] === true) {
           state.relics[id] = true;
         }

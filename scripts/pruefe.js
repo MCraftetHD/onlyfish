@@ -257,6 +257,64 @@
     else ok("Stufen- und Fortschrittsleiste sind gestylt");
   })();
 
+  /* --------------------------------------- 7. Relikt-IDs und CSS-Klassen */
+
+  console.log("\n7. TOTE VERWEISE");
+
+  (function () {
+    /* Ein Relikt, das im Code benutzt wird, aber nicht (mehr) existiert,
+       hat keine Wirkung - genau das war r_gold2: die Goldrausch-Ader lief
+       ins Leere, weil dort noch der alte Name stand. */
+    var definiert = {};
+    var re = /\{\s*id:\s*"(r_\w+)"/g, m;
+    while ((m = re.exec(tycoonJs))) definiert[m[1]] = true;
+
+    var benutzt = {};
+    var re2 = /hasFlag\("(r_\w+)"\)|relics\.(r_\w+)\b|State\.relics\[(\"|')(r_\w+)\3\]/g;
+    var m2;
+    while ((m2 = re2.exec(tycoonJs))) {
+      var id = m2[1] || m2[2] || m2[4];
+      if (id) benutzt[id] = true;
+    }
+
+    var geister = Object.keys(benutzt).filter(function (i) { return !definiert[i]; });
+    if (geister.length) nein("Code benutzt Relikt-IDs, die es nicht gibt", geister);
+    else ok("keine verwaisten Relikt-IDs im Code (" + Object.keys(benutzt).length + " geprueft)");
+
+    /* Jedes flag-Relikt sollte auch irgendwo abgefragt werden. */
+    var flags = [], re3 = /\{\s*id:\s*"(r_\w+)"[^\n]*?mode:\s*"flag"/g, m3;
+    while ((m3 = re3.exec(tycoonJs))) flags.push(m3[1]);
+    var stumm = flags.filter(function (f) {
+      return tycoonJs.indexOf('hasFlag("' + f + '")') < 0;
+    });
+    if (stumm.length) nein("Relikte mit Flag ohne Wirkung (wird nie abgefragt)", stumm);
+    else ok("alle " + flags.length + " Flag-Relikte haben eine Wirkung");
+  })();
+
+  (function () {
+    /* Jede Klasse, die das Spiel erzeugt, braucht eine CSS-Regel - sonst
+       steht sie ungestylt da (so war .ty-tabbar ohne jeden Abstand). */
+    var cssSauber = styleCss.replace(/\/\*[\s\S]*?\*\//g, "");
+    function hatRegel(k) {
+      return new RegExp("(?:^|[\\s,])\\." + k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![\\w-])").test(cssSauber);
+    }
+    var erzeugt = {};
+    var re = /className\s*=\s*"([^"]+)"/g, m;
+    while ((m = re.exec(tycoonJs))) {
+      m[1].split(/\s+/).forEach(function (t) { if (t.indexOf("ty-") === 0) erzeugt[t] = true; });
+    }
+    var re2 = /classList\.(?:add|toggle)\("(ty-[\w-]+)"\)/g, m2;
+    while ((m2 = re2.exec(tycoonJs))) erzeugt[m2[1]] = true;
+    var re3 = /class="([^"]*)"/g, m3;
+    while ((m3 = re3.exec(spielHtml))) {
+      m3[1].split(/\s+/).forEach(function (t) { if (t.indexOf("ty-") === 0) erzeugt[t] = true; });
+    }
+
+    var ohneCss = Object.keys(erzeugt).filter(function (k) { return !hatRegel(k); });
+    if (ohneCss.length) nein("Klassen ohne CSS-Regel (sehen ungestylt aus)", ohneCss);
+    else ok("alle " + Object.keys(erzeugt).length + " erzeugten Klassen sind gestylt");
+  })();
+
   /* ------------------------------------------------------------- Ergebnis */
 
   console.log("\n" + new Array(42).join("-"));
