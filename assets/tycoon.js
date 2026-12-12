@@ -736,20 +736,32 @@
     box.style.display = "";
   }
 
+  /* Buffs: Der Text aendert sich nur einmal pro Sekunde (Restzeit).
+     Frueher wurde bei jedem Tick neu gebaut. */
+  var buffCache = "";
+
   function renderBuffs() {
     var box = $("tyBuffs");
     if (!box) return;
     var now = Date.now(), live = [];
     state.buffs.forEach(function (b) { if (b.until > now) live.push(b); });
     state.buffs = live;
+
+    var texte = live.map(function (b) {
+      var left = Math.ceil((b.until - now) / 1000);
+      return (b.kind === "click" ? "\u{26A1} " : "\u{1F409} ") + b.name + " x" + b.mult + " \u00b7 " + left + "s";
+    });
+    var key = texte.join("|");
+    if (key === buffCache) return;
+    buffCache = key;
+
     box.innerHTML = "";
-    if (!live.length) { box.classList.add("empty"); return; }
+    if (!texte.length) { box.classList.add("empty"); return; }
     box.classList.remove("empty");
-    live.forEach(function (b) {
+    texte.forEach(function (t) {
       var el = document.createElement("span");
       el.className = "ty-buff";
-      var left = Math.ceil((b.until - now) / 1000);
-      el.textContent = (b.kind === "click" ? "\u{26A1} " : "\u{1F409} ") + b.name + " x" + b.mult + " · " + left + "s";
+      el.textContent = t;
       box.appendChild(el);
     });
   }
@@ -758,131 +770,207 @@
     return shopping === "max" ? "Kaufen: MAX" : "Kaufen: " + shopping;
   }
 
-  /** Gebaeude-Zeilen: Bild, Name, Anzahl, Preis, Verkauf. */
+  /* Gebaeude-Zeilen werden EINMAL gebaut und danach nur noch aktualisiert.
+     Frueher wurde bei jedem Aufruf innerHTML geleert und alles neu erzeugt.
+     Der Tick laeuft 10x pro Sekunde - dadurch verschwand der Knopf unter dem
+     Mauszeiger (zweiter Klick ging verloren) und Hover/Fokus flackerten. */
+  var rowCache = null;
+
+  function buildingRowBauen(b) {
+    var row = document.createElement("div");
+    row.className = "ty-row";
+
+    var pic = document.createElement("span");
+    pic.className = "ty-row-pic";
+    var im = document.createElement("img");
+    im.src = "assets/karpfen/" + b.sprite;
+    im.alt = "";
+    im.width = 28;
+    im.height = 28;
+    pic.appendChild(im);
+
+    var info = document.createElement("span");
+    info.className = "ty-row-info";
+    var nm = document.createElement("strong");
+    nm.textContent = b.name;
+    var sub = document.createElement("small");
+    info.appendChild(nm);
+    info.appendChild(sub);
+
+    var count = document.createElement("b");
+    count.className = "ty-row-count";
+
+    var buy = document.createElement("button");
+    buy.type = "button";
+    buy.className = "ty-buy";
+    /* Wichtig: hier nur die ID, der Ladenzustand wird beim Klick gelesen.
+       Sonst wuerde die Zeile den beim Bau gueltigen Wert einfrieren. */
+    buy.addEventListener("click", function () { buyBuilding(b.id, shopping); });
+
+    var sell = document.createElement("button");
+    sell.type = "button";
+    sell.className = "ty-sell";
+    sell.textContent = "\u2212";
+    sell.addEventListener("click", function (e) {
+      e.stopPropagation();
+      sellBuilding(b.id, 1);
+    });
+
+    row.appendChild(pic);
+    row.appendChild(info);
+    row.appendChild(count);
+    row.appendChild(buy);
+    row.appendChild(sell);
+    row.addEventListener("dblclick", function () { buyBuilding(b.id, "max"); });
+
+    return { row: row, sub: sub, count: count, buy: buy, sell: sell, dim: false, off: null };
+  }
+
   function renderBuildings() {
     var box = $("tyBuildings");
     if (!box) return;
-    box.innerHTML = "";
-    BUILDINGS.forEach(function (b) {
+
+    /* Erster Aufruf (oder DOM wurde ersetzt): Zeilen anlegen. */
+    if (!rowCache || box.childElementCount !== BUILDINGS.length) {
+      box.innerHTML = "";
+      rowCache = BUILDINGS.map(function (b) {
+        var r = buildingRowBauen(b);
+        box.appendChild(r.row);
+        return r;
+      });
+    }
+
+    var multi = shopLabel().replace("Kaufen: ", "");
+
+    BUILDINGS.forEach(function (b, i) {
+      var r = rowCache[i];
+      if (!r) return;
       var owned = state.buildings[b.id] || 0;
       var cost = buildingCost(b, owned);
       var can = state.bank >= cost;
+      var dim = !(can || owned > 0);
 
-      var row = document.createElement("div");
-      row.className = "ty-row" + (can || owned > 0 ? "" : " dim");
-
-      var pic = document.createElement("span");
-      pic.className = "ty-row-pic";
-      var im = document.createElement("img");
-      im.src = "assets/karpfen/" + b.sprite;
-      im.alt = "";
-      im.loading = "lazy";
-      pic.appendChild(im);
-
-      var info = document.createElement("span");
-      info.className = "ty-row-info";
-      var nm = document.createElement("strong");
-      nm.textContent = b.name;
-      var sub = document.createElement("small");
-      var ms = nextMilestone(b.id);
-      sub.textContent = fmt(b.cps * buildingMultiplier(b.id)) + "/s each" +
-        (ms !== null ? " · " + ms + "→Meilenstein" : " · max");
-      info.appendChild(nm);
-      info.appendChild(sub);
-
-      var count = document.createElement("b");
-      count.className = "ty-row-count";
-      count.textContent = owned > 0 ? owned : "";
-
-      var buy = document.createElement("button");
-      buy.type = "button";
-      buy.className = "ty-buy" + (can ? "" : " off");
-      buy.textContent = fmt(cost);
-      buy.title = b.name + " kaufen (" + shopLabel().replace("Kaufen: ", "") + ")";
-      buy.disabled = !can;
-      buy.addEventListener("click", function () { buyBuilding(b.id, shopping); });
-
-      row.appendChild(pic);
-      row.appendChild(info);
-      row.appendChild(count);
-      row.appendChild(buy);
-
-      if (owned > 0) {
-        var sell = document.createElement("button");
-        sell.type = "button";
-        sell.className = "ty-sell";
-        sell.textContent = "−";
-        sell.title = "1x verkaufen · " + Math.floor(buildingCost(b, owned - 1) * (hasFlag("r_sell") ? 1 : SELL_RATIO)) + " zurück";
-        sell.addEventListener("click", function (e) {
-          e.stopPropagation();
-          sellBuilding(b.id, 1);
-        });
-        row.appendChild(sell);
+      /* Nur schreiben, was sich wirklich aendert - jede Zuweisung loest
+         sonst Layoutarbeit aus, auch wenn der Text gleich bleibt. */
+      if (r.dim !== dim) {
+        r.row.classList.toggle("dim", dim);
+        r.dim = dim;
       }
 
-      row.addEventListener("dblclick", function () { buyBuilding(b.id, "max"); });
-      box.appendChild(row);
+      var offZustand = !can;
+      if (r.off !== offZustand) {
+        r.buy.classList.toggle("off", offZustand);
+        r.buy.disabled = offZustand;
+        r.off = offZustand;
+      }
+
+      var preis = fmt(cost);
+      if (r.buy.textContent !== preis) r.buy.textContent = preis;
+      r.buy.title = b.name + " kaufen (" + multi + ")";
+
+      var anzahl = owned > 0 ? String(owned) : "";
+      if (r.count.textContent !== anzahl) r.count.textContent = anzahl;
+
+      var ms = nextMilestone(b.id);
+      var unter = fmt(b.cps * buildingMultiplier(b.id)) + "/s each" +
+        (ms !== null ? " \u00b7 " + ms + "\u2192Meilenstein" : " \u00b7 max");
+      if (r.sub.textContent !== unter) r.sub.textContent = unter;
+
+      r.sell.style.display = owned > 0 ? "" : "none";
+      r.sell.title = "1x verkaufen \u00b7 " +
+        Math.floor(buildingCost(b, Math.max(0, owned - 1)) * (hasFlag("r_sell") ? 1 : SELL_RATIO)) +
+        " zur\u00fcck";
     });
+  }
+
+  /* Auch die Upgrades werden einmal gebaut und danach nur aktualisiert.
+     Nebenbei behoben: die Zeile war per disabled gesperrt, sobald das Geld
+     nicht reichte. Dadurch kam kein Klick an und es gab keine Rueckmeldung. */
+  var upCache = null;
+  var upSignatur = "";
+
+  function upgradeRowBauen(u) {
+    var row = document.createElement("button");
+    row.type = "button";
+    row.className = "ty-up";
+
+    var ic = document.createElement("span");
+    ic.className = "ty-up-ic";
+    if (u.sprite) {
+      var im = document.createElement("img");
+      im.src = "assets/karpfen/" + u.sprite;
+      im.alt = "";
+      im.loading = "lazy";
+      im.width = 26;
+      im.height = 26;
+      ic.appendChild(im);
+    } else {
+      ic.textContent = u.icon || "\u{1F41F}";
+    }
+
+    var body = document.createElement("span");
+    body.className = "ty-up-body";
+    var nm = document.createElement("strong");
+    nm.textContent = u.name;
+    var ds = document.createElement("small");
+    ds.textContent = u.desc;
+    body.appendChild(nm);
+    body.appendChild(ds);
+
+    var price = document.createElement("b");
+    price.className = "ty-up-price";
+
+    row.appendChild(ic);
+    row.appendChild(body);
+    row.appendChild(price);
+    row.addEventListener("click", function () { buyUpgrade(u.id); });
+
+    return { row: row, price: price, off: null };
   }
 
   function renderUpgrades() {
     var box = $("tyUpgrades");
     if (!box) return;
-    var shown = 0;
-    box.innerHTML = "";
-    CLICK_UPGRADES.concat(BUILDING_UPGRADES).forEach(function (u) {
-      if (!upgradeVisible(u)) return;
-      shown++;
-      var can = state.bank >= u.base;
-      var row = document.createElement("button");
-      row.type = "button";
-      row.className = "ty-up" + (can ? "" : " off");
-      row.disabled = !can;
 
-      var ic = document.createElement("span");
-      ic.className = "ty-up-ic";
-      if (u.sprite) {
-        var im = document.createElement("img");
-        im.src = "assets/karpfen/" + u.sprite;
-        im.alt = "";
-        im.loading = "lazy";
-        ic.appendChild(im);
-      } else {
-        ic.textContent = u.icon || "\u{1F41F}";
+    var sichtbar = CLICK_UPGRADES.concat(BUILDING_UPGRADES).filter(upgradeVisible);
+
+    /* Die Liste aendert sich nur, wenn ein Upgrade dazukommt. Nur dann neu bauen. */
+    var sig = sichtbar.map(function (u) { return u.id; }).join(",");
+    if (!upCache || sig !== upSignatur) {
+      box.innerHTML = "";
+      upCache = {};
+      sichtbar.forEach(function (u) {
+        upCache[u.id] = upgradeRowBauen(u);
+        box.appendChild(upCache[u.id].row);
+      });
+      upSignatur = sig;
+
+      if (!sichtbar.length) {
+        var p = document.createElement("p");
+        p.className = "ty-empty";
+        p.textContent = "Noch nichts freigeschaltet. Kauf Geb\u00e4ude, dann tauchen Upgrades auf.";
+        box.appendChild(p);
       }
+    }
 
-      var body = document.createElement("span");
-      body.className = "ty-up-body";
-      var nm = document.createElement("strong");
-      nm.textContent = u.name;
-      var ds = document.createElement("small");
-      ds.textContent = u.desc;
-      body.appendChild(nm);
-      body.appendChild(ds);
-
-      var price = document.createElement("b");
-      price.className = "ty-up-price";
-      price.textContent = fmt(u.base);
-
-      row.appendChild(ic);
-      row.appendChild(body);
-      row.appendChild(price);
-      row.addEventListener("click", function () { buyUpgrade(u.id); });
-      box.appendChild(row);
+    sichtbar.forEach(function (u) {
+      var r = upCache[u.id];
+      if (!r) return;
+      var can = state.bank >= u.base;
+      if (r.off !== !can) {
+        r.row.classList.toggle("off", !can);
+        r.off = !can;
+      }
+      var preis = fmt(u.base);
+      if (r.price.textContent !== preis) r.price.textContent = preis;
     });
 
     var cnt = $("tyUpgCount");
     if (cnt) {
       var total = CLICK_UPGRADES.length + BUILDING_UPGRADES.length;
       var owned = Object.keys(state.upgrades).length;
-      cnt.textContent = owned + "/" + total;
-    }
-
-    if (!shown) {
-      var p = document.createElement("p");
-      p.className = "ty-empty";
-      p.textContent = "Noch nichts freigeschaltet. Kauf Gebäude, dann tauchen Upgrades auf.";
-      box.appendChild(p);
+      var txt = owned + "/" + total;
+      if (cnt.textContent !== txt) cnt.textContent = txt;
     }
   }
 
@@ -950,17 +1038,23 @@
       ["Mega-Kerne", fmt(state.cores)],
       ["Relikte", fmt(Object.keys(state.relics).length) + "/" + RELICS.length]
     ];
-    box.innerHTML = "";
-    rows.forEach(function (r) {
-      var el = document.createElement("div");
-      el.className = "ty-stat";
-      var k = document.createElement("span");
-      k.textContent = r[0];
-      var v = document.createElement("b");
-      v.textContent = r[1];
-      el.appendChild(k);
-      el.appendChild(v);
-      box.appendChild(el);
+    /* Einmal bauen, danach nur die Werte tauschen. */
+    if (box.childElementCount !== rows.length) {
+      box.innerHTML = "";
+      rows.forEach(function (r) {
+        var el = document.createElement("div");
+        el.className = "ty-stat";
+        var k = document.createElement("span");
+        k.textContent = r[0];
+        var v = document.createElement("b");
+        el.appendChild(k);
+        el.appendChild(v);
+        box.appendChild(el);
+      });
+    }
+    rows.forEach(function (r, i) {
+      var v = box.children[i] && box.children[i].querySelector("b");
+      if (v && v.textContent !== r[1]) v.textContent = r[1];
     });
   }
 
@@ -978,6 +1072,10 @@
 
   var CORE_RATIO = 0.6;
 
+  /* Aufstiegs-Leiste: nur schreiben, wenn sich der Text wirklich aendert.
+     Vorher gab es hier bei jedem Tick eine innerHTML-Zuweisung. */
+  var ascendCache = { lvl: "", cores: "", info: "", bonus: "", btnOff: null };
+
   function renderAscend() {
     var info = $("tyAscendInfo");
     var btn = $("tyAscendBtn");
@@ -985,67 +1083,104 @@
     var cores = $("tyCores");
     var bonus = $("tyAscBonus");
 
-    if (lvl) lvl.textContent = state.ascPoints;
-    if (cores) cores.textContent = fmt(state.cores);
-    if (bonus) bonus.textContent = "+" + state.ascPoints + " %";
+    if (lvl) {
+      var l = String(state.ascPoints);
+      if (ascendCache.lvl !== l) { lvl.textContent = l; ascendCache.lvl = l; }
+    }
+    if (cores) {
+      var c = fmt(state.cores);
+      if (ascendCache.cores !== c) { cores.textContent = c; ascendCache.cores = c; }
+    }
+    if (bonus) {
+      var bn = "+" + state.ascPoints + " %";
+      if (ascendCache.bonus !== bn) { bonus.textContent = bn; ascendCache.bonus = bn; }
+    }
 
     var pts = ascendPointsFor(state.total);
     if (info) {
-      if (pts < 1) {
-        info.textContent = "Aufstieg ab " + fmt(ASCEND_MIN) + " Blubber. Du hast " + fmt(state.total) + ".";
-      } else {
-        info.innerHTML = "Aufstieg jetzt: <strong>+" + pts + " Level</strong> (+" + pts +
-          " % dauerhaft) und <strong>+" + coresForLevels(pts) + " Mega-Kerne</strong>.";
-      }
+      var txt = pts < 1
+        ? "Aufstieg ab " + fmt(ASCEND_MIN) + " Blubber. Du hast " + fmt(state.total) + "."
+        : "Aufstieg jetzt: +" + pts + " Level (+" + pts + " % dauerhaft) und +" +
+          coresForLevels(pts) + " Mega-Kerne.";
+      if (ascendCache.info !== txt) { info.textContent = txt; ascendCache.info = txt; }
     }
-    if (btn) btn.disabled = pts < 1;
+    if (btn) {
+      var off = pts < 1;
+      if (ascendCache.btnOff !== off) { btn.disabled = off; ascendCache.btnOff = off; }
+    }
     renderRelics();
+  }
+
+
+  /* Relikte ebenfalls: einmal bauen, danach nur Zustaende setzen. */
+  var relicCache = null;
+
+  function relicRowBauen(u) {
+    var row = document.createElement("button");
+    row.type = "button";
+    row.className = "ty-relic";
+    row.title = u.name + " - " + u.desc;
+
+    var ic = document.createElement("span");
+    ic.className = "ty-relic-ic";
+
+    var body = document.createElement("span");
+    body.className = "ty-relic-body";
+    var nm = document.createElement("strong");
+    nm.textContent = u.name;
+    var ds = document.createElement("small");
+    ds.textContent = u.desc;
+    body.appendChild(nm);
+    body.appendChild(ds);
+
+    var price = document.createElement("b");
+    price.className = "ty-relic-cost";
+
+    row.appendChild(ic);
+    row.appendChild(body);
+    row.appendChild(price);
+    row.addEventListener("click", function () { buyRelic(u.id); });
+
+    return { row: row, ic: ic, price: price, zustand: null };
   }
 
   function renderRelics() {
     var box = $("tyPrestige");
     if (!box) return;
-    box.innerHTML = "";
-    RELICS.forEach(function (u) {
+
+    if (!relicCache || box.childElementCount !== RELICS.length) {
+      box.innerHTML = "";
+      relicCache = RELICS.map(function (u) {
+        var r = relicRowBauen(u);
+        box.appendChild(r.row);
+        return r;
+      });
+    }
+
+    RELICS.forEach(function (u, i) {
+      var r = relicCache[i];
+      if (!r) return;
       var owned = !!state.relics[u.id];
       var can = !owned && state.cores >= u.cost;
-      var row = document.createElement("button");
-      row.type = "button";
-      row.className = "ty-relic" + (owned ? " got" : can ? "" : " locked");
-      row.disabled = owned || !can;
-      row.title = u.name + " - " + u.desc;
-
-      var ic = document.createElement("span");
-      ic.className = "ty-relic-ic";
-      ic.textContent = owned ? "\u2714" : u.icon;
-
-      var body = document.createElement("span");
-      body.className = "ty-relic-body";
-      var nm = document.createElement("strong");
-      nm.textContent = u.name;
-      var ds = document.createElement("small");
-      ds.textContent = u.desc;
-      body.appendChild(nm);
-      body.appendChild(ds);
-
-      var price = document.createElement("b");
-      price.className = "ty-relic-cost";
-      price.textContent = owned ? "gekauft" : u.cost + " \u{1F48E}";
-
-      row.appendChild(ic);
-      row.appendChild(body);
-      row.appendChild(price);
-      row.addEventListener("click", function () { buyRelic(u.id); });
-      box.appendChild(row);
+      var zustand = owned ? "got" : can ? "frei" : "locked";
+      if (r.zustand !== zustand) {
+        r.row.className = "ty-relic" + (owned ? " got" : can ? "" : " locked");
+        r.row.disabled = owned || !can;
+        r.ic.textContent = owned ? "\u2714" : u.icon;
+        r.price.textContent = owned ? "gekauft" : u.cost + " \u{1F48E}";
+        r.zustand = zustand;
+      }
     });
 
     var note = $("tyMegaNote");
     if (note) {
-      note.textContent = state.relics.r_mega
+      var txt = state.relics.r_mega
         ? "\u{1F451} Mega Gyarados ist erwacht. x3 auf alles."
-        : "Ziel: MEGA GYARADOS (" + RELIC_BY_ID.r_mega.cost + " Kerne) · x3 auf alles";
+        : "Ziel: MEGA GYARADOS (" + RELIC_BY_ID.r_mega.cost + " Kerne) \u00b7 x3 auf alles";
+      if (note.textContent !== txt) note.textContent = txt;
     }
   }
+
 
   function rebuildFlags() {
     state.flags = {};
@@ -1421,6 +1556,78 @@
   /* ============================================================
      12. TICK
      ============================================================ */
+  /* Was der Tick sichtbar aendern darf.
+     Frueher lief hier bei jedem Tick (10x pro Sekunde) ein vollstaendiges
+     renderTop + renderBuildings: alle Zeilen wurden geloescht und neu
+     gebaut. Folge: Klicks gingen verloren (der Knopf unter dem Mauszeiger
+     verschwand) und Hover/Fokus flackerten. Jetzt wird nur geschrieben,
+     wenn sich der angezeigte Wert wirklich aendert. */
+  var tickCache = { bank: "", cps: "", perClick: "", crit: "", season: "", evo: "" };
+
+  function tickUpdate() {
+    state.cps = computeCps();
+    state.perClick = computePerClick();
+
+    var bank = $("tyBank");
+    if (bank) {
+      var b = fmt(state.bank);
+      if (tickCache.bank !== b) { bank.textContent = b; tickCache.bank = b; }
+    }
+    var cpsEl = $("tyCps");
+    if (cpsEl) {
+      var c = fmt(state.cps) + "/s";
+      if (tickCache.cps !== c) { cpsEl.textContent = c; tickCache.cps = c; }
+    }
+    var pc = $("tyPerClick");
+    if (pc) {
+      var p = fmt(state.perClick);
+      if (tickCache.perClick !== p) { pc.textContent = p; tickCache.perClick = p; }
+    }
+    var crit = $("tyCrit");
+    if (crit) {
+      var cr = Math.round(critChance() * 100) + " %";
+      if (tickCache.crit !== cr) { crit.textContent = cr; tickCache.crit = cr; }
+    }
+
+    /* Jahreszeit und Evolutionsbalken: nur im Sekundentakt neu setzen */
+    if (state.seasonActive) {
+      var se = $("tySeason");
+      if (se) {
+        var txt = SEASONS[state.seasonIdx].icon + " " + SEASONS[state.seasonIdx].name +
+                  " \u00b7 " + fmtDur(SEASON_LEN - state.seasonTime);
+        if (tickCache.season !== txt) { se.textContent = txt; tickCache.season = txt; se.classList.add("on"); }
+      }
+    } else {
+      var se2 = $("tySeason");
+      if (se2) {
+        var txt2 = "\u{1F324} ruhiges Wetter \u00b7 n\u00e4chste in " + fmtDur(SEASON_GAP - state.seasonTime);
+        if (tickCache.season !== txt2) { se2.textContent = txt2; tickCache.season = txt2; se2.classList.remove("on"); }
+      }
+    }
+
+    var goal = evolveAt();
+    var pct = state.evolved ? 100 : clamp(state.allTime / goal * 100, 0, 100);
+    var evoKey = state.evolved + ":" + pct.toFixed(0);
+    if (tickCache.evo !== evoKey) {
+      var fill = $("tyEvoFill");
+      if (fill) fill.style.width = pct.toFixed(1) + "%";
+      var label = $("tyEvoLabel");
+      if (label) {
+        label.textContent = state.evolved
+          ? "\u{1F409} Gyarados \u00b7 +25 % auf alles"
+          : "Gyarados bei " + fmt(goal) + " \u00b7 " + pct.toFixed(0) + " %";
+      }
+      tickCache.evo = evoKey;
+    }
+
+    /* Listen: aktualisieren statt neu bauen (die Funktionen cachen selbst). */
+    if (tab === "buildings") renderBuildings();
+    else if (tab === "upgrades") renderUpgrades();
+    else if (tab === "stats") renderStats();
+    renderBuffs();
+    renderAscend();
+  }
+
   var lastTick = Date.now();
   var TICK_MS = 100;
 
@@ -1468,11 +1675,7 @@
 
     applyEvolution();
 
-    renderTop();
-    if (tab === "buildings") renderBuildings();
-    else if (tab === "upgrades") renderUpgrades();
-    else if (tab === "stats") renderStats();
-    renderAscend();
+    tickUpdate();
 
     saveThrottled();
   }

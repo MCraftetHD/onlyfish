@@ -753,8 +753,12 @@ html[data-theme="dark"] .karp-badge{background:var(--primary)}
   display:flex;align-items:center;justify-content:center;font-size:.7rem;transition:.13s;
 }
 .ty-skin img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;pointer-events:none}
-.ty-skin:hover{border-color:var(--primary);transform:translateY(-1px)}
+.ty-skin:hover{border-color:var(--primary)}
+.ty-skin:active{background:var(--primary-light)}
 .ty-skin.on{border-color:var(--primary);background:var(--primary-light);box-shadow:0 0 0 2px var(--primary-light)}
+
+/* Schnelles Klicken soll keinen Text markieren. */
+.ty-list,.ty-buildings{-webkit-user-select:none;user-select:none}
 
 /* ---- Gebaeude-Zeile ---- */
 .ty-row{
@@ -763,7 +767,8 @@ html[data-theme="dark"] .karp-badge{background:var(--primary)}
   padding:6px 8px;margin-bottom:6px;transition:.13s;
 }
 .ty-row.dim{opacity:.55}
-.ty-row:hover{border-color:var(--primary)}
+/* Frueher faerbte :hover die ganze Zeile ein. Zusammen mit dem Neuaufbau
+   bei jedem Tick hat das geflackert - jetzt reagiert nur noch der Knopf. */
 .ty-row-pic{
   flex-shrink:0;width:42px;height:42px;border-radius:9px;background:var(--surface-2);
   display:flex;align-items:center;justify-content:center;overflow:hidden;
@@ -780,16 +785,24 @@ html[data-theme="dark"] .karp-badge{background:var(--primary)}
 .ty-buy{
   flex-shrink:0;border:1.5px solid var(--note-border);background:var(--note);
   border-radius:8px;padding:6px 9px;font-size:.72rem;font-weight:900;font-family:inherit;
-  color:var(--gold-text);cursor:pointer;min-width:74px;transition:.13s;
+  color:var(--gold-text);cursor:pointer;min-width:74px;
+  /* Nur Farbe animieren, keine Bewegung - sonst springt der Knopf unter
+     dem Mauszeiger und der naechste Klick geht daneben. */
+  transition:background-color .12s,border-color .12s,color .12s;
+  -webkit-tap-highlight-color:transparent;
 }
-.ty-buy:hover:not(.off){border-color:var(--gold);transform:translateY(-1px)}
+.ty-buy:hover:not(.off){border-color:var(--gold)}
+.ty-buy:active:not(.off){background:var(--gold);border-color:var(--gold);color:#fff}
 .ty-buy.off{opacity:.5;cursor:not-allowed;border-color:var(--border);background:var(--surface-2);color:var(--muted)}
 .ty-sell{
   flex-shrink:0;width:26px;height:26px;border-radius:8px;border:1.5px solid var(--border);
   background:var(--surface);cursor:pointer;font-size:.85rem;line-height:1;padding:0;
-  font-family:inherit;color:var(--muted);transition:.13s;
+  font-family:inherit;color:var(--muted);
+  transition:background-color .12s,border-color .12s,color .12s;
+  -webkit-tap-highlight-color:transparent;
 }
 .ty-sell:hover{border-color:var(--danger,#e11d48);background:var(--danger-bg,#fff1f2);color:#e11d48}
+.ty-sell:active{background:var(--danger,#e11d48);color:#fff}
 
 /* ---- Upgrade-Zeile ---- */
 .ty-up{
@@ -797,7 +810,9 @@ html[data-theme="dark"] .karp-badge{background:var(--primary)}
   border:1.5px solid var(--note-border);background:var(--note);border-radius:11px;
   padding:7px 9px;margin-bottom:6px;cursor:pointer;font-family:inherit;transition:.13s;
 }
-.ty-up:hover:not(.off){border-color:var(--gold);transform:translateY(-1px)}
+.ty-up:hover:not(.off){border-color:var(--gold)}
+.ty-up:active:not(.off){background:var(--gold);color:#fff}
+.ty-up:active:not(.off) small{color:#fff}
 .ty-up.off{opacity:.55;cursor:not-allowed;background:var(--surface-2);border-color:var(--border)}
 .ty-up-ic{
   flex-shrink:0;width:30px;height:30px;border-radius:8px;background:var(--surface-2);
