@@ -159,24 +159,67 @@ Ein Aufstieg gibt **zwei getrennte Dinge** – wie Cookie Clickers Heavenly Chip
 
 Ein Aufstieg gibt `2 + Level^1,15` Kerne. **Ausgeben senkt den Level-Bonus nicht.**
 
-**Die Relikte (14 Knoten in 4 Stufen, 411 Kerne für alles):**
+**Die Relikte (18 Knoten in 7 Stufen, 112.070 Kerne für alles):**
 
-| Relikt | Kerne | Wirkung |
+Die Leiter ist bewusst so gebaut, dass nach jedem Aufstieg ein sinnvolles
+nächstes Ziel sichtbar ist – von 2 Kernen am Anfang bis 60.000 ganz oben.
+Im Prestige-Tab zeigt eine Fortschrittsleiste, wie viele Relikte schon
+freigeschaltet sind und was als Nächstes fehlt.
+
+| Stufe | Relikt | Kerne | Wirkung |
+|---|---|---|---|
+| 1 | 🌱 Samenkorn | 2 | +25 % Produktion |
+| 1 | 🖐 Günstige Flossen | 3 | +50 % Blubber pro Klick |
+| 2 | 🟡 Goldene Schuppen | 8 | +30 % Produktion |
+| 2 | 🐉 Schnelle Evolution | 12 | Gyarados schon bei 1 Mio. |
+| 3 | 🏷 Mengenrabatt | 30 | Gebäude kosten +12 % statt +15 % |
+| 3 | 💸 Treuer Händler | 45 | Verkauf bringt 100 % |
+| 4 | ⚡ Blitz-Flossen | 120 | doppelte Krit-Chance |
+| 4 | 🌙 Mondlicht | 180 | offline 100 % |
+| 5 | ⭐ Meilenstein-Prämie | 420 | Meilensteine doppelt |
+| 5 | 🔗 Schwarm-Instinkt | 600 | Synergien ab 15 statt 25 |
+| 5 | 🛒 Großhandel | 850 | Gebäude kosten +10 % statt +12 % |
+| 6 | 🐉 Gyarados-Erbe | 1.400 | +60 % Produktion |
+| 6 | 🌟 Goldrausch-Ader | 2.200 | Bälle doppelt so oft |
+| 6 | 🤖 Auto-Klicker | 3.200 | 3 Klicks/s gratis |
+| 7 | 👑 **MEGA GYARADOS** | 6.000 | **×3 auf alles** + Mega-Fisch |
+| 7 | 🔮 Orb des Aufstiegs | 12.000 | +150 % Produktion |
+| 7 | 💎 Zeitkristall | 25.000 | **×5 auf alles** |
+| 7 | ♾ Ewiger Teich | 60.000 | **×10 auf alles** |
+
+Alle drei Multiplikatoren zusammen ergeben **×150**. Die vier Prozent-Relikte
+addieren sich zu **+265 %** (×3,65), zusammen also **×547,5** gegenüber dem
+Stand ohne Relikte.
+
+#### Erreichbarkeit der hohen Stufen
+
+Kerne pro Aufstieg sind `2 + Level^1,15`, der Level ist
+`(Blubber / 10 Mio.)^0,6`. Daraus folgt:
+
+| Blubber in einer Runde | Level | Kerne |
 |---|---|---|
-| 🌱 Samenkorn | 2 | +25 % Produktion |
-| 🖐 Günstige Flossen | 3 | +50 % Blubber pro Klick |
-| 🟡 Goldene Schuppen | 5 | +30 % Produktion |
-| 🐉 Schnelle Evolution | 6 | Evolution ab 1 Mio. |
-| 🏷 Mengenrabatt | 9 | Gebäude kosten +12 % statt +15 % |
-| 💸 Treuer Händler | 11 | Verkauf bringt 100 % |
-| ⚡ Blitz-Flossen | 14 | doppelte Krit-Chance |
-| 🌙 Mondlicht | 18 | offline 100 % |
-| ⭐ Meilenstein-Prämie | 24 | Meilensteine doppelt |
-| 🔗 Schwarm-Instinkt | 28 | Synergien ab 15 statt 25 |
-| 🐉 Gyarados-Erbe | 40 | +60 % Produktion |
-| 🌟 Goldrausch-Ader | 55 | Bälle doppelt so oft |
-| 🤖 Auto-Klicker | 70 | 3 Klicks/s gratis |
-| 👑 **MEGA GYARADOS** | 120 | **×3 auf alles** + Mega-Fisch |
+| 1 Mio. | 1 | 3 |
+| 1 Mrd. | 15 | 24 |
+| 10 Mrd. | 63 | 119 |
+| 100 Mrd. | 251 | 576 |
+| 1 Bio. | 999 | 2.817 |
+| 10 Bio. | 3.981 | 13.805 |
+| 100 Bio. | 15.848 | 67.605 |
+
+Die komplette Leiter (112.070 Kerne) entspricht damit ungefähr **208 Bio.
+Blubber** in einer Runde – erreichbar, aber ein echtes Fernziel. Die
+Teilstufen liegen so, dass jede Stufe mit vertretbarem Aufwand fällt:
+Stufe 7 beginnt bei 6.000 Kernen, also etwa 3 Bio. Blubber pro Runde.
+
+### Prüfen
+
+`node scripts/pruefe.js` – läuft ohne Zusatzpakete und prüft, dass Spiel und
+Startseite dieselben Zahlen zeigen: Zahlenformat, Erfolgs-Boni, Einheiten,
+Relikt-Leiter, IDs und Syntax. Der Aufruf braucht nur Node.
+
+Hintergrund: Startseite und Spiel rechnen die Blubber-pro-Sekunde getrennt aus.
+Liefen sie auseinander, zeigte der Teaser einen anderen Wert als das Spiel –
+das ist schon passiert (ein Erfolg fehlte, 3 % Abweichung).
 
 ### Balance
 

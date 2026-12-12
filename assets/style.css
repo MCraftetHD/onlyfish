@@ -858,13 +858,30 @@ html[data-theme="dark"] .karp-badge{background:var(--primary)}
 .ty-prest-box span{display:block;font-size:.6rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:800}
 .ty-prest-box b{display:block;font-size:1.25rem;font-weight:900;color:#7c3aed;line-height:1.15}
 .ty-prest-box small{font-size:.6rem;color:var(--muted);line-height:1.2}
-.ty-cores{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto}
+.ty-cores{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow-y:auto}
 .ty-relic{
   display:flex;align-items:center;gap:9px;width:100%;text-align:left;
   border:1.5px solid var(--border);background:var(--surface);border-radius:11px;
-  padding:7px 9px;cursor:pointer;font-family:inherit;transition:.13s;
+  padding:7px 9px;cursor:pointer;font-family:inherit;
+  transition:background-color .12s,border-color .12s;
 }
-.ty-relic:hover:not(.locked):not(.got){border-color:#8b5cf6;transform:translateY(-1px)}
+.ty-relic:hover:not(.locked):not(.got){border-color:#8b5cf6}
+/* Stufen-Trenner: mit 18 Relikten waere die Liste sonst eine Wand. */
+.ty-relic-tier{
+  font-size:.62rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);padding:8px 2px 2px;margin-top:2px;
+  border-top:1px solid var(--border);
+}
+.ty-relic-tier:first-child{border-top:none;padding-top:0;margin-top:0}
+
+/* Fortschritt ueber der Relikt-Liste */
+.ty-relic-bar{
+  display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;justify-content:space-between;
+  font-size:.68rem;color:var(--muted);padding:6px 2px 8px;
+}
+.ty-relic-bar #tyRelicCount{font-weight:900;color:var(--text-soft)}
+.ty-relic-bar #tyNextRelic{color:var(--muted)}
+
 .ty-relic.locked{opacity:.55;cursor:not-allowed;background:var(--surface-2)}
 .ty-relic.got{background:var(--primary-light);border-color:#8b5cf6;cursor:default}
 .ty-relic-ic{

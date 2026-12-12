@@ -1099,16 +1099,25 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
 
     function fmt(n){
       if(!isFinite(n) || n < 0) return "0";
-      if(n < 100){
-        var r = Math.round(n * 10) / 10;
-        return (r % 1 === 0 ? String(r) : r.toString().replace(".", ","));
+      /* Muss exakt der Formatierung in tycoon.js::fmt() folgen, sonst
+         zeigt die Startseite 110 wo das Spiel 110,1 rechnet. */
+      if(n < 1e3){
+        return (n < 10 && Math.floor(n) !== n)
+          ? n.toFixed(1).replace(".", ",")
+          : String(Math.floor(n));
       }
-      if(n < 1e3) return String(Math.floor(n));
       if(n < 1e6) return Math.floor(n).toLocaleString("de-DE");
-      if(n < 1e9) return (n/1e6).toFixed(2).replace(".",",") + " Mio";
-      if(n < 1e12) return (n/1e9).toFixed(2).replace(".",",") + " Mrd";
-      if(n < 1e15) return (n/1e12).toFixed(2).replace(".",",") + " Bio";
-      return (n/1e15).toFixed(2).replace(".",",") + " Brd";
+      /* Einheiten identisch zu UNITS in tycoon.js, sonst zeigt der Teaser
+         ab 1e15 einen anderen Namen als das Spiel. */
+      var EINHEITEN = [[1e33,"Dez"],[1e30,"Non"],[1e27,"Okt"],[1e24,"Sep"],
+                       [1e21,"Sex"],[1e18,"Qui"],[1e15,"Brd"],[1e12,"Bio"],
+                       [1e9,"Mrd"],[1e6,"Mio"]];
+      for(var u=0; u<EINHEITEN.length; u++){
+        if(n >= EINHEITEN[u][0]){
+          return (n/EINHEITEN[u][0]).toFixed(2).replace(".",",") + " " + EINHEITEN[u][1];
+        }
+      }
+      return Math.floor(n).toLocaleString("de-DE");
     }
 
     function paint(){
@@ -1204,6 +1213,8 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
       erreicht.a_upg50 = (Number(tStats.bought) || 0) >= 50;
       erreicht.a_sell10 = (Number(tStats.sold) || 0) >= 10;
       erreicht.a_core1 = Math.max(0, Math.floor(Number(d.cores) || 0)) >= 1 || tAsc >= 1;
+      /* a_core50 fehlte hier - die Startseite zeigte dadurch 3 % zu wenig. */
+      erreicht.a_core50 = Math.max(0, Math.floor(Number(d.cores) || 0)) >= 50;
       erreicht.a_gyara = relic("r_gyara");
       erreicht.a_mega = relic("r_mega");
       /* Klick-Meilenstein und kritische Klicks */
@@ -1224,7 +1235,7 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
                    a_b10:0.01,a_b50:0.02,a_b200:0.05,a_b600:0.08,a_evo:0.05,
                    a_ball1:0.02,a_ball10:0.03,a_ball50:0.05,a_season5:0.02,
                    a_asc1:0.02,a_asc10:0.05,a_upg10:0.02,a_upg50:0.05,a_sell10:0.02,
-                   a_core1:0.02,a_gyara:0.05,a_mega:0.10,
+                   a_core1:0.02,a_core50:0.03,a_gyara:0.05,a_mega:0.10,
                    a_crit1:0.01,a_crit100:0.03,a_ms10:0.04,a_ms40:0.08,a_all:0.03 };
 
       var tAch = d.achievements && typeof d.achievements === "object" ? d.achievements : {};
@@ -1241,11 +1252,15 @@ if(t==="dark")document.documentElement.setAttribute("data-theme","dark");}catch(
 
       var prestige = (1 + Math.max(0, Number(d.ascPoints) || 0) / 100);
       var evoFaktor = evolved ? 1.25 : 1;
+      /* Muss mit RELICS in tycoon.js uebereinstimmen. "add" summiert
+         Prozentpunkte, "mult" multipliziert. Ohne diese Liste zeigt die
+         Startseite weniger an als das Spiel rechnet. */
+      var RELI_ADD  = [["r_start", 25], ["r_gold", 30], ["r_gyara", 60], ["r_orb", 150]];
+      var RELI_MULT = [["r_mega", 3], ["r_time", 5], ["r_eternal", 10]];
       var reliAdd = 0;
-      [["r_start", 25], ["r_gold", 30], ["r_gyara", 60]].forEach(function (pp) {
-        if (relic(pp[0])) reliAdd += pp[1];
-      });
-      var reliFaktor = (1 + reliAdd / 100) * (relic("r_mega") ? 3 : 1);
+      RELI_ADD.forEach(function (pp) { if (relic(pp[0])) reliAdd += pp[1]; });
+      var reliFaktor = 1 + reliAdd / 100;
+      RELI_MULT.forEach(function (pp) { if (relic(pp[0])) reliFaktor *= pp[1]; });
       var konstant = prestige * evoFaktor * reliFaktor;
 
       /* Runde 1: nur die gespeicherten/erreichten Erfolge ohne CPS-Bonus */
